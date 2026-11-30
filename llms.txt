@@ -9,6 +9,10 @@
 
 ## Pages
 - [Home](https://kavyachunduri.com/): overview, example trade lifecycle, example forward curve, writing, contact
+- [Writing](https://kavyachunduri.com/blog/): essays on the trade lifecycle, GPU-hour futures, and hedging compute
+- [Why derivatives break after the trade](https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html) (Dec 1, 2026)
+- [What a GPU-hour futures contract actually is](https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html) (Dec 1, 2026)
+- [Who should hedge compute, and how](https://kavyachunduri.com/blog/who-should-hedge-compute.html) (Dec 1, 2026)
 
 ## Notes
 - All prices on the site are examples, not market quotes.
