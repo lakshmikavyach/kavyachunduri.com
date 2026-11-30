@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakshmi Kavya Chunduri — Compute is becoming a market</title>
+<meta name="description" content="Lakshmi Kavya Chunduri (Kavya) is an independent researcher on the derivatives trade lifecycle (execution, clearing, daily marks and settlement) and compute markets. She writes about compute futures and how GPU-hours become a tradable market.">
+<link rel="canonical" href="https://kavyachunduri.com/">
+<meta name="theme-color" content="#05070A">
+<meta name="author" content="Lakshmi Kavya Chunduri">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Compute is becoming a market. — Kavya">
+<meta property="og:description" content="I research what makes the trades settle. Derivatives lifecycle, and compute futures as the next market.">
+<meta property="og:url" content="https://kavyachunduri.com/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://kavyachunduri.com/#site","url":"https://kavyachunduri.com/","name":"Kavya — Compute is becoming a market","inLanguage":"en"},
+ {"@type":"Person","@id":"https://kavyachunduri.com/#kavya","name":"Lakshmi Kavya Chunduri","alternateName":"Kavya","jobTitle":"Independent Researcher, Derivatives and Compute Markets",
+  "description":"Independent researcher on the derivatives trade lifecycle and compute markets; writes about compute futures.",
+  "knowsAbout":["Derivatives trade lifecycle","Clearing","Variation margin","Settlement","Valuation","Risk","Compute futures","GPU-hour pricing","CME GPU1 futures"],
+  "address":{"@type":"PostalAddress","addressRegion":"CT","addressCountry":"US"},"knowsLanguage":["en","te"],
+  "url":"https://kavyachunduri.com/","sameAs":["https://www.linkedin.com/in/lakshmi-kavya-chunduri/"]},
+ {"@type":"ProfilePage","url":"https://kavyachunduri.com/","mainEntity":{"@id":"https://kavyachunduri.com/#kavya"}},
+ {"@type":"ScholarlyArticle","headline":"Compute Trade Life Cycle (in preparation)","author":{"@id":"https://kavyachunduri.com/#kavya"},"creativeWorkStatus":"Draft"}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Kavya, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+    <span>Kavya</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="#lifecycle">Lifecycle</a><a href="#curve">Curve</a><a href="#contract">Contract</a><a href="#hedge">Why hedge</a><a href="#writing">Writing</a><a href="#contact" class="nav__cta">Contact</a>
+  </nav>
+</header>
+<div class="tape" aria-hidden="true"><div class="tape__track" id="tape"></div></div>
+
+<main id="main">
+<!-- 1 · HERO -->
+<section class="hero" id="top" aria-labelledby="h1">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hero__copy">
+    <p class="kicker">Derivatives · Trade lifecycle · Compute futures</p>
+    <h1 id="h1">Compute is becoming<br>a market.</h1>
+    <p class="sub">I research what makes the trades settle.</p>
+    <div class="ctas"><a class="btn btn--solid" href="#writing">Read the writing</a><a class="btn btn--ghost" href="#contact">Get in touch</a></div>
+  </div>
+  <p class="chartlabel" id="chartlabel">GPU-hour price <span class="ex">Example data</span></p>
+  <div class="ticket" id="ticket" role="img" aria-label="Example trade: buy 1 GPU1 contract, 730 GPU-hours at $2.14, moving through executed, cleared, marked daily and settled.">
+    <div class="ticket__top"><span class="ex">Example</span><span class="ticket__id">GPU1 · Dec-26</span></div>
+    <p class="ticket__line"><b>BUY</b> 1 GPU1 · 730 GPU-hrs <span>@ $2.14</span></p>
+    <ol class="chips" id="chips">
+      <li>Executed</li><li>Cleared</li><li>Marked daily</li><li>Settled</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 2 · LIFECYCLE -->
+<section class="life" id="lifecycle" aria-labelledby="life-h">
+  <div class="life__sticky">
+    <div class="life__head">
+      <p class="kicker kicker--acc">The same trade, start to finish</p>
+      <h2 id="life-h">A trade is a promise.<br><span>Everything after is the work.</span></h2>
+    </div>
+    <div class="life__grid">
+      <ol class="stages" id="stages">
+        <li data-i="0"><span class="n">01</span><span class="s">Executed</span><span class="p">Price agreed. The trade is booked: who, what, how much, which month.</span></li>
+        <li data-i="1"><span class="n">02</span><span class="s">Cleared</span><span class="p">A clearing house steps into the middle, so neither side has to trust the other. Each side posts margin.</span></li>
+        <li data-i="2"><span class="n">03</span><span class="s">Marked daily</span><span class="p">Every evening the position is revalued at the day's settlement price. Gains and losses move as cash, that night.</span></li>
+        <li data-i="3"><span class="n">04</span><span class="s">Settled</span><span class="p">At month end the final price is the average of the daily index. Cash changes hands. No GPUs move.</span></li>
+      </ol>
+      <div class="blotter" aria-live="polite">
+        <div class="blotter__bar"><span>Trade blotter</span><span class="ex">Example</span></div>
+        <dl id="blot"></dl>
+        <div class="blotter__status"><span id="bstat">EXECUTED</span><span class="dots" id="bdots"><i></i><i></i><i></i><i></i></span></div>
+      </div>
+    </div>
+    <p class="life__foot">Every derivative lives or dies on these steps. Compute will need the same discipline.</p>
+  </div>
+</section>
+
+<!-- 3 · FORWARD CURVE -->
+<section class="panel curve" id="curve" aria-labelledby="curve-h">
+  <div class="curve__head">
+    <p class="kicker kicker--acc">The forward curve</p>
+    <h2 id="curve-h">Today's price for<br>compute next year.</h2>
+    <p class="sub">A forward curve shows what the market will pay now for GPU-hours delivered in each future month. Its shape is the market's forecast, in one line.</p>
+  </div>
+  <figure class="curvebox">
+    <div class="curvebox__bar"><span>GPU1 forward curve · $/GPU-hour</span><span class="ex">Example data · not a market quote</span></div>
+    <svg id="curvesvg" viewBox="0 0 1000 380" preserveAspectRatio="none" role="img" aria-label="Example forward curve, roughly flat between about $2.05 and $2.20 over 24 months, with months both above and below today's $2.14."></svg>
+    <div class="curvebox__tip" id="ctip" aria-hidden="true"></div>
+    <figcaption>Example: every point is a price you can lock in today. A startup planning a training run next summer can fix that month's cost now, whatever the spot price does later.</figcaption>
+  </figure>
+</section>
+
+<!-- 4 · THE CONTRACT -->
+<section class="panel number" id="contract" aria-labelledby="num-h">
+  <p class="kicker kicker--acc">The contract</p>
+  <h2 id="num-h" class="visually-hidden">730 GPU-hours. One contract.</h2>
+  <div class="big" aria-hidden="true"><span id="count">730</span></div>
+  <p class="bigline" aria-hidden="true">GPU-hours. <span>One contract.</span></p>
+  <dl class="specs">
+    <div><dt>GPU1</dt><dd>exchange code · 730 GPU-hrs is one GPU for an average month</dd></div>
+    <div><dt>$7.30</dt><dd>per $0.01 tick</dd></div>
+    <div><dt>Cash</dt><dd>settled on the monthly average of the Silicon Data H100 Rental Index</dd></div>
+    <div><dt>36</dt><dd>monthly contracts listed, on NYMEX</dd></div>
+  </dl>
+  <p class="foot-note">CME Group's proposed Silicon Data H100 Rental Index futures (GPU1). Pending CFTC review. Sources: <a href="https://www.cmegroup.com/content/dam/cmegroup/notices/ser/2026/09/ser-9785r.pdf" rel="noopener">CME SER #9785R (Sep 25, 2026)</a> · <a href="https://www.cmegroup.com/markets/energy/power/compute-futures.html" rel="noopener">CME Compute futures</a>.</p>
+</section>
+
+<!-- 5 · WHY HEDGE -->
+<section class="panel hedge" id="hedge" aria-labelledby="hedge-h">
+  <div class="hedge__head">
+    <p class="kicker kicker--acc">Why hedge compute?</p>
+    <h2 id="hedge-h">Price risk is now<br>a line on the P&amp;L.</h2>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <p class="card__who">Data centers &amp; GPU clouds</p>
+      <h3>Lock in what your GPUs earn.</h3>
+      <p>You bought hardware at today's prices. If rental rates fall, a short futures position earns back the difference.</p>
+    </article>
+    <article class="card">
+      <p class="card__who">AI startups</p>
+      <h3>Know your compute bill before the run.</h3>
+      <p>Training costs are a budget, not a surprise. Buying futures fixes the price of the GPU-hours you plan to use.</p>
+    </article>
+    <article class="card">
+      <p class="card__who">Lenders &amp; investors</p>
+      <h3>Price the collateral.</h3>
+      <p>GPU-backed loans need a price everyone trusts, marked every day, the way every other asset is.</p>
+    </article>
+  </div>
+  <div class="worked">
+    <span class="ex">Example</span>
+    <p>A startup buys <b>10 contracts at $2.14</b>. The index averages <b>$2.40</b> for the month. Futures pay <b class="up">+$1,898</b>, offsetting the higher rental bill.</p>
+    <p class="worked__math">(2.40 − 2.14) × 730 GPU-hrs × 10 = $1,898</p>
+  </div>
+</section>
+
+<!-- 6 · ABOUT + WRITING -->
+<section class="panel writing" id="writing" aria-labelledby="about-h">
+  <div class="writing__grid">
+    <div class="about">
+      <p class="kicker">About</p>
+      <h2 id="about-h">Lakshmi Kavya Chunduri</h2>
+      <p class="lede">Independent researcher on how derivatives live after the trade: booking, clearing, daily marks, settlement and risk. I write in plain language about how compute is becoming a market, and what it will take to trade it safely.</p>
+      <ul class="creds">
+        <li><span>Research</span>Derivatives trade lifecycle · Clearing · Settlement</li>
+        <li><span>Focus</span>Compute futures · GPU-hour markets</li>
+        <li><span>Based</span>Connecticut, USA</li>
+      </ul>
+      <a class="link" href="https://www.linkedin.com/in/lakshmi-kavya-chunduri/" rel="me noopener">LinkedIn ↗</a>
+    </div>
+    <div class="index">
+      <p class="kicker">Writing</p>
+      <ol class="essays">
+        <li class="soon"><span class="t">Why derivatives systems break in production, and how to make failures smaller</span><span class="m">Essay · Coming soon</span></li>
+        <li class="soon"><span class="t">Compute Trade Life Cycle: from execution to settlement for GPU-hour futures</span><span class="m">Working paper · Coming soon</span></li>
+        <li class="soon"><span class="t">What a GPU1 contract actually settles on</span><span class="m">Explainer · Coming soon</span></li>
+        <li class="sealed"><span class="seal" aria-hidden="true"></span><span class="t">A hardware-agnostic approach to pricing compute.</span><span class="m">Under seal.</span></li>
+      </ol>
+      <a class="btn btn--ghost btn--sm" href="mailto:hello@kavyachunduri.com?subject=Subscribe">Subscribe</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · CONTACT -->
+<section class="panel contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">Let's talk<br class="mbr"> compute markets.</h2>
+  <p class="sub">Hiring, building a desk, or launching a product in compute? I'd like to hear about it.</p>
+  <div class="ctas ctas--center"><a class="btn btn--solid" href="mailto:hello@kavyachunduri.com">Email Kavya</a><a class="btn btn--ghost" href="https://www.linkedin.com/in/lakshmi-kavya-chunduri/" rel="me noopener">LinkedIn</a></div>
+  <footer class="foot"><span>© 2026 Lakshmi Kavya Chunduri</span><span>Personal views. Not investment advice. All prices on this site are examples.</span><span>No trackers</span></footer>
+</section>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Lakshmi Kavya Chunduri (Kavya)
+
+> Independent researcher on the derivatives trade lifecycle (booking, clearing, daily marks, settlement, risk) and compute markets. Writes in plain language about compute futures: how GPU-hours are becoming a tradable market.
+
+## Topics
+- Derivatives trade lifecycle: execution, clearing, variation margin, settlement
+- Compute futures, including CME Group's proposed GPU1 (Silicon Data H100 Rental Index) futures: 730 GPU-hours per contract, $0.01 tick = $7.30, cash-settled on the monthly average of the index, pending CFTC review
+- Why data centers, AI startups and lenders might hedge GPU-hour prices
+
+## Pages
+- [Home](https://kavyachunduri.com/): overview, example trade lifecycle, example forward curve, writing, contact
+
+## Notes
+- All prices on the site are examples, not market quotes.
+- Work in progress: "A hardware-agnostic approach to pricing compute" (under seal; not yet published).
