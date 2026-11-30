@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why derivatives break after the trade — Kavya</title>
+<meta name="description" content="The price gets the headlines. The weeks after the trade decide whether anyone gets paid. Compute futures are about to learn this.">
+<link rel="canonical" href="https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html">
+<meta name="theme-color" content="#05070A">
+<meta name="author" content="Lakshmi Kavya Chunduri">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why derivatives break after the trade — Kavya">
+<meta property="og:description" content="The price gets the headlines. The weeks after the trade decide whether anyone gets paid. Compute futures are about to learn this.">
+<meta property="og:url" content="https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.nav nav a.on{color:var(--fg)}
+.post{max-width:720px;margin:0 auto;padding:120px var(--pad) 40px}
+.post header .kicker{margin-bottom:18px}
+.post h1{font-size:clamp(38px,5.4vw,62px);margin-bottom:22px}
+.post .dek{font:400 clamp(19px,1.7vw,22px)/1.45 var(--sans);color:var(--fg-2);letter-spacing:-.01em}
+.byline{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px var(--mono);color:var(--fg-3)}
+.byline b{color:var(--fg-2);font-weight:500}
+.prose{margin-top:34px}
+.prose p,.prose li{color:#D5DAE1;font-size:18px;line-height:1.72}
+.prose p{margin:0 0 22px}
+.prose h2{font-size:clamp(26px,3vw,34px);margin:48px 0 18px;letter-spacing:-.03em;line-height:1.1}
+.prose ul,.prose ol{margin:0 0 24px 22px}
+.prose li{margin-bottom:10px}
+.prose li::marker{color:var(--acc)}
+.prose a{color:var(--acc);text-decoration:underline;text-decoration-color:rgba(79,240,164,.4);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--acc)}
+.prose strong{color:var(--fg);font-weight:600}
+.exbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:14px;padding:22px 24px 6px;margin:8px 0 28px;font-family:var(--mono)}
+.exbox .ex{display:inline-block;margin-bottom:12px}
+.exbox p,.exbox li{font:400 15px/1.7 var(--mono);color:var(--fg-2)}
+.tbl{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);color:#D5DAE1;vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-family:var(--mono);color:var(--fg)}
+.next{margin-top:56px;border-top:1px solid var(--line)}
+.next .kicker{margin:26px 0 6px}
+.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
+.blog-foot{max-width:900px}
+.bloglist{max-width:900px;margin:0 auto;padding:120px var(--pad) 20px}
+.bloglist h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
+.bloglist .essays{margin-top:40px}
+.bloglist .essays .d{font:400 15px/1.5 var(--sans);color:var(--fg-2);max-width:62ch}
+@media (max-width:900px){.nav nav{gap:16px}.post,.bloglist{padding-top:96px}.prose p,.prose li{font-size:17px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why derivatives break after the trade", "description": "The price gets the headlines. The weeks after the trade decide whether anyone gets paid. Compute futures are about to learn this.", "datePublished": "2026-12-01", "url": "https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html", "mainEntityOfPage": "https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html", "inLanguage": "en", "wordCount": 896, "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "alternateName": "Kavya", "url": "https://kavyachunduri.com/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Kavya, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+    <span>Kavya</span>
+  </a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/blog/" class="on">Writing</a><a href="/#contact" class="nav__cta">Contact</a></nav>
+</header>
+<main id="main">
+<article class="post">
+  <header>
+    <p class="kicker kicker--acc">Trade lifecycle · Compute futures</p>
+    <h1>Why derivatives break after the trade</h1>
+    <p class="dek">The price gets the headlines. The weeks after the trade decide whether anyone gets paid. Compute futures are about to learn this.</p>
+    <div class="byline"><span>By <b>Lakshmi Kavya Chunduri</b></span><span>December 1, 2026</span><span>4 min read</span></div>
+  </header>
+  <div class="prose">
+<p>Most people think the hard part of a trade is agreeing on a price. In my research, the price is the easy part. Derivatives break in the weeks after the handshake: in the booking, the margin calls, and the final number everyone settles on.</p>
+<p>That matters right now, because compute is about to go through the same process. CME has filed futures on GPU rental prices, and ICE has announced its own. Both are waiting on the regulator. Before the first contract trades, it's worth asking what happens after the trade, because that's where new markets usually stumble.</p>
+<h2>A trade is a promise</h2>
+<p>When two sides agree a trade, nothing has happened yet except a promise. Someone has to write down exactly what was promised: which contract, which month, how many units, at what price. If one detail is wrong (the wrong month, a unit mix-up), the trade looks fine on day one and turns into a dispute on day thirty.</p>
+<p>For GPU futures, even the unit isn't the same everywhere. CME's contract is a fixed <a href="https://www.cmegroup.com/markets/energy/power/compute-futures.html" rel="noopener" target="_blank">730 GPU-hours</a>. ICE's planned contract is <a href="https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_Exchange_Notice_ORNN_Compute_4Q2026_20260929.pdf" rel="noopener" target="_blank">the number of hours in the contract month</a>, so it changes with the calendar. Same idea, two different sizes. Every system that books these trades has to get that right on day one.</p>
+<h2>Clearing: nobody has to trust anybody</h2>
+<p>On a futures exchange, a clearing house steps into the middle of every trade. The buyer's counterparty becomes the clearing house, and so does the seller's. That's what lets a startup and a data center trade without knowing each other.</p>
+<p>The price of that safety is margin. Each side posts collateral up front, and the clearing house can ask for more.</p>
+<h2>Daily marks: the hedge is right, the cash is gone</h2>
+<p>This is the step that surprises people. Every evening, a futures position is revalued at that day's settlement price, and the gain or loss moves as cash that night. Not at the end of the month. Tonight.</p>
+<aside class="exbox"><span class="ex">Example</span><p><strong>Example (illustrative numbers):</strong> An AI startup buys 10 GPU-hour contracts to lock in next summer's compute cost. One day the price falls 10 cents per GPU-hour. That's 10 cents × 730 GPU-hours × 10 contracts = <strong>$730 owed that night.</strong> Five bad days in a row is $3,650, even if the hedge works out perfectly by the end.</p></aside>
+<p>The hedge can be right and the company can still run short of cash. Finance has a famous example. In 1993 a US unit of the German group <a href="https://en.wikipedia.org/wiki/Metallgesellschaft" rel="noopener" target="_blank">Metallgesellschaft</a> hedged long-term oil supply deals with short-dated futures. When prices moved against the futures, the margin calls came daily, the cash ran out, and the losses ran past a billion dollars. Their long-term reasoning wasn't the problem. The daily cash was.</p>
+<p>AI startups manage cash runway carefully. Any startup that hedges compute needs a margin budget as well as a view on price.</p>
+<h2>Settlement: the one number everybody lives with</h2>
+<p>At the end of the month, the contract pays out in cash against a final settlement price. No GPUs change hands. For CME's H100 contract (GPU1), the rulebook defines that price as <a href="https://www.cmegroup.com/market-regulation/rule-filings/2026/8/26-370.pdf" rel="noopener" target="_blank">the arithmetic average of the Silicon Data H100 Rental Index on-demand settlement prices for each Business Day of the contract month</a>.</p>
+<p>Averaging is smart. It makes it much harder for anyone to push the price on a single day. But it raises the questions operations teams always ask:</p>
+<ul><li><strong>What if the index isn't published one day?</strong> An independent review <a href="https://pearlixa.com/insights/compute-futures-wait-for-january" rel="noopener" target="_blank">noted</a> that Silicon Data's public H100 page showed no daily values between September 29 and October 16 this year. A live contract needs a written answer for a gap like that before it happens.</li><li><strong>What if a value is corrected later?</strong> Every benchmark needs a restatement rule: how late a fix can come, and whether it changes a settled contract. Polymarket's new H100 perpetual <a href="https://docs.polymarket.com/perps/learn-about-trading/markets/compute" rel="noopener" target="_blank">writes its answer down</a>: a corrected print is used from the next update, and past trades and funding aren't revised. That's the level of detail a contract needs.</li><li><strong>Whose calendar?</strong> GPUs rent out on weekends. The CME average counts business days. Hedgers should know which days their payout actually reflects.</li></ul>
+<p>The industry is already asking for this. In its <a href="https://www.fia.org/sites/default/files/2026-10/FIA%20Comment%20Letter%20-%20RFC%20on%20the%20Listing%20of%20Compute%20Derivatives%20Contracts%20%28RIN%203038-AF77%29.pdf" rel="noopener" target="_blank">comment letter to the CFTC</a>, the Futures Industry Association asked for strong index governance and for the regulator to be able to see index input data.</p>
+<h2>What compute futures will need</h2>
+<p>From what I've learned studying derivatives, here's my short list for compute:</p>
+<ol><li><strong>Written fallbacks.</strong> Clear rules for missing days, late corrections and methodology changes while contracts are open.</li><li><strong>Calendar clarity.</strong> Which days count, in which time zone, and when the final payment lands.</li><li><strong>Margin planning for hedgers.</strong> Startups and neoclouds need to plan for the cash, not just the price.</li><li><strong>A map from contract to reality.</strong> The index is not your invoice. Hedgers should measure the gap between the two before they trade.</li></ol>
+<p>None of this is glamorous. It's the part that decides whether a new market lasts.</p>
+<h2>Takeaway</h2>
+<p>A derivative is only as good as what happens after the trade. Compute futures will be judged less on their launch-day price and more on whether margin, settlement and fallbacks work on a bad day. If you're building in this market, put as much thought into the plumbing as into the price.</p>
+  </div>
+  <nav class="next" aria-label="More writing">
+    <p class="kicker">Read next</p>
+    <ol class="essays"><li><a href="/blog/what-a-gpu-hour-futures-contract-is.html"><span class="t">What a GPU-hour futures contract actually is</span><span class="m">Essay · December 1, 2026</span></a></li></ol>
+    <a class="link" href="/blog/">All writing →</a>
+  </nav>
+</article>
+</main>
+<footer class="post-foot"><span>© 2026 Lakshmi Kavya Chunduri</span><span>Personal views. Not investment advice.</span><span><a href="/">kavyachunduri.com</a></span></footer>
+</body>
+</html>

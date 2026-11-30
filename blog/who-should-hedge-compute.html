@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who should hedge compute, and how — Kavya</title>
+<meta name="description" content="Startups, GPU clouds and lenders all carry compute price risk, in opposite directions. A simple guide to hedging it, and the gap most people miss.">
+<link rel="canonical" href="https://kavyachunduri.com/blog/who-should-hedge-compute.html">
+<meta name="theme-color" content="#05070A">
+<meta name="author" content="Lakshmi Kavya Chunduri">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Who should hedge compute, and how — Kavya">
+<meta property="og:description" content="Startups, GPU clouds and lenders all carry compute price risk, in opposite directions. A simple guide to hedging it, and the gap most people miss.">
+<meta property="og:url" content="https://kavyachunduri.com/blog/who-should-hedge-compute.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.nav nav a.on{color:var(--fg)}
+.post{max-width:720px;margin:0 auto;padding:120px var(--pad) 40px}
+.post header .kicker{margin-bottom:18px}
+.post h1{font-size:clamp(38px,5.4vw,62px);margin-bottom:22px}
+.post .dek{font:400 clamp(19px,1.7vw,22px)/1.45 var(--sans);color:var(--fg-2);letter-spacing:-.01em}
+.byline{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px var(--mono);color:var(--fg-3)}
+.byline b{color:var(--fg-2);font-weight:500}
+.prose{margin-top:34px}
+.prose p,.prose li{color:#D5DAE1;font-size:18px;line-height:1.72}
+.prose p{margin:0 0 22px}
+.prose h2{font-size:clamp(26px,3vw,34px);margin:48px 0 18px;letter-spacing:-.03em;line-height:1.1}
+.prose ul,.prose ol{margin:0 0 24px 22px}
+.prose li{margin-bottom:10px}
+.prose li::marker{color:var(--acc)}
+.prose a{color:var(--acc);text-decoration:underline;text-decoration-color:rgba(79,240,164,.4);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--acc)}
+.prose strong{color:var(--fg);font-weight:600}
+.exbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:14px;padding:22px 24px 6px;margin:8px 0 28px;font-family:var(--mono)}
+.exbox .ex{display:inline-block;margin-bottom:12px}
+.exbox p,.exbox li{font:400 15px/1.7 var(--mono);color:var(--fg-2)}
+.tbl{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);color:#D5DAE1;vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-family:var(--mono);color:var(--fg)}
+.next{margin-top:56px;border-top:1px solid var(--line)}
+.next .kicker{margin:26px 0 6px}
+.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
+.blog-foot{max-width:900px}
+.bloglist{max-width:900px;margin:0 auto;padding:120px var(--pad) 20px}
+.bloglist h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
+.bloglist .essays{margin-top:40px}
+.bloglist .essays .d{font:400 15px/1.5 var(--sans);color:var(--fg-2);max-width:62ch}
+@media (max-width:900px){.nav nav{gap:16px}.post,.bloglist{padding-top:96px}.prose p,.prose li{font-size:17px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Who should hedge compute, and how", "description": "Startups, GPU clouds and lenders all carry compute price risk, in opposite directions. A simple guide to hedging it, and the gap most people miss.", "datePublished": "2026-12-01", "url": "https://kavyachunduri.com/blog/who-should-hedge-compute.html", "mainEntityOfPage": "https://kavyachunduri.com/blog/who-should-hedge-compute.html", "inLanguage": "en", "wordCount": 803, "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "alternateName": "Kavya", "url": "https://kavyachunduri.com/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Kavya, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+    <span>Kavya</span>
+  </a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/blog/" class="on">Writing</a><a href="/#contact" class="nav__cta">Contact</a></nav>
+</header>
+<main id="main">
+<article class="post">
+  <header>
+    <p class="kicker kicker--acc">Hedging · Basis risk</p>
+    <h1>Who should hedge compute, and how</h1>
+    <p class="dek">Startups, GPU clouds and lenders all carry compute price risk, in opposite directions. A simple guide to hedging it, and the gap most people miss.</p>
+    <div class="byline"><span>By <b>Lakshmi Kavya Chunduri</b></span><span>December 1, 2026</span><span>3 min read</span></div>
+  </header>
+  <div class="prose">
+<p>In November, the H100 rental index Silicon Data publishes went from <a href="https://www.silicondata.com/products/silicon-index/h100" rel="noopener" target="_blank">$2.92 to $3.08 per GPU-hour</a>. Sixteen cents sounds small. For a company renting 1,000 H100s around the clock, it works out to about $117,000 more a month (0.16 × 730 hours × 1,000 GPUs, my calculation from the published index).</p>
+<p>That's what compute price risk looks like: a line on the P&amp;L that moves without asking. Here's who carries it, how a hedge works, and the gap that catches most first-time hedgers.</p>
+<h2>Three businesses, opposite risks</h2>
+<p><strong>AI startups and model builders (hurt when prices rise).</strong> If you rent GPUs, a price jump raises your burn and shortens your runway. Hedging means fixing next quarter's compute cost today, the way an airline fixes fuel.</p>
+<p><strong>GPU clouds and data centers (hurt when prices fall).</strong> You bought hardware at today's prices and borrowed against expected rental income. If rates fall, the debt doesn't. Hedging means locking in part of what your GPUs will earn.</p>
+<p><strong>Lenders and investors (hurt when collateral is mispriced).</strong> GPU-backed loans depend on rental income and on what the chips are worth if a borrower fails. Silicon Data's research team <a href="https://www.silicondata.com/blog/gpu-rental-curves-credit-squeeze-b200-h100" rel="noopener" target="_blank">recently argued</a> that tighter lending may be pushing buyers out of long-term contracts and onto on-demand rentals, raising spot rents. If that's right, lenders are part of the price story as well as exposed to it.</p>
+<h2>How a hedge works, in four steps</h2>
+<p><strong>1. Measure your exposure in GPU-hours.</strong> Not dollars. How many GPU-hours will you rent, or sell, in each future month? CME's proposed contract is <a href="https://www.cmegroup.com/markets/energy/power/compute-futures.html" rel="noopener" target="_blank">730 GPU-hours, one GPU for an average month</a>, so 10 GPUs running all month is roughly 10 contracts.</p>
+<p><strong>2. Pick the index closest to what you actually pay.</strong> This is the step most people skip. Two respected indexes can show different prices for the same chip. On November 29, Ornn's H100 index settled at <a href="https://data.ornn.com/markets/bloomberg" rel="noopener" target="_blank">$3.20</a> while Silicon Data's read <a href="https://www.silicondata.com/products/silicon-index/h100" rel="noopener" target="_blank">$3.08</a>. On B200 the gap is far wider: Ornn showed <a href="https://data.ornn.com/markets/bloomberg" rel="noopener" target="_blank">$9.49 on November 29</a>, while Silicon Data's B200 index was <a href="https://www.silicondata.com/blog/gpu-rental-curves-credit-squeeze-b200-h100" rel="noopener" target="_blank">$6.94 on November 24</a>. The indexes use different inputs, so neither is "wrong". But your hedge pays on the index, not on your invoice.</p>
+<p>That gap between your price and the hedge's price is called <strong>basis risk</strong>. As Silicon Data CEO Carmen Li <a href="https://x.com/carmenli/status/2124682629677003060" rel="noopener" target="_blank">put it on X</a>, "a hedge is only as good as its correlation to the underlying exposure."</p>
+<p><strong>3. Hedge part, not all.</strong> Most commercial hedgers cover a share of their exposure (a half, say) and leave room for plans to change. Your GPU needs next June are a forecast, not a fact.</p>
+<p><strong>4. Budget for margin.</strong> Futures settle gains and losses every day in cash. A hedge that's right at month end can still demand cash on a bad Tuesday. Keep a reserve.</p>
+<h2>A worked example</h2>
+<aside class="exbox"><span class="ex">Example</span><p><strong>Example (illustrative numbers, not a market quote):</strong> A startup plans to run 10 H100s for all of next June. It buys <strong>10 GPU1 contracts at $3.00</strong>.</p>
+<ul><li>If June's index averages <strong>$3.40</strong>, the futures pay (3.40 − 3.00) × 730 × 10 = <strong>+$2,920</strong>. That offsets a higher rental bill.</li><li>If it averages <strong>$2.70</strong>, the futures cost (3.00 − 2.70) × 730 × 10 = <strong>−$2,190</strong>. But rent is cheaper too.</li></ul>
+<p>Either way, the startup's effective cost stays near $3.00 per GPU-hour, give or take the basis between its provider and the index.</p></aside>
+<p>A GPU cloud does the mirror image. It sells contracts to lock in income on capacity it hasn't rented out yet.</p>
+<h2>What you can use today</h2>
+<p>The CME and ICE contracts are still waiting on the CFTC, with CME's review <a href="https://www.cftc.gov/filings/documents/2026/orgdcmnymexvolexten261105.pdf" rel="noopener" target="_blank">extended to January 8, 2027</a>. In the meantime:</p>
+<ul><li><strong>Term contracts with providers</strong> are still the simplest hedge. Locking a 12-month rate is a hedge.</li><li><strong>Auctions for term capacity.</strong> Compute Exchange runs a <a href="https://compute.exchange/blogs/how-the-gtc-dc-capacity-auction-works" rel="noopener" target="_blank">two-sided auction on December 2</a> for 12 months of B200 and B300 nodes starting April 1, 2027, with one clearing price for every match.</li><li><strong>Over-the-counter and event markets.</strong> An OTC swap on Ornn's H100 index was <a href="https://pearlixa.com/insights/compute-futures-wait-for-january" rel="noopener" target="_blank">reported in May</a>, and Polymarket now lists an <a href="https://docs.polymarket.com/perps/learn-about-trading/markets/compute" rel="noopener" target="_blank">H100 perpetual</a>. Read the fallback rules before you rely on either.</li></ul>
+<p>This is a map, not advice.</p>
+<h2>The gap nobody has solved</h2>
+<p>Today's listed contracts reference H100 and B200. Many fleets are a mix of chips and generations, and the market doesn't yet have a clean way to price that mix. That's the problem I'm working on: <strong>a hardware-agnostic approach to pricing compute. Under seal.</strong></p>
+<h2>Takeaway</h2>
+<p>Anyone whose costs or revenue depend on GPU rental prices has a risk worth managing. Start with the boring questions: how many GPU-hours, which index, how much to cover, and how much cash for margin. A hedge on the wrong index is just a second bet.</p>
+  </div>
+  <nav class="next" aria-label="More writing">
+    <p class="kicker">Read next</p>
+    <ol class="essays"><li><a href="/blog/why-derivatives-break-after-the-trade.html"><span class="t">Why derivatives break after the trade</span><span class="m">Essay · December 1, 2026</span></a></li></ol>
+    <a class="link" href="/blog/">All writing →</a>
+  </nav>
+</article>
+</main>
+<footer class="post-foot"><span>© 2026 Lakshmi Kavya Chunduri</span><span>Personal views. Not investment advice.</span><span><a href="/">kavyachunduri.com</a></span></footer>
+</body>
+</html>

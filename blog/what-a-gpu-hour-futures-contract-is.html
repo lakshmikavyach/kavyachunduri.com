@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a GPU-hour futures contract actually is — Kavya</title>
+<meta name="description" content="Nobody gets a server. You get paid on a number. Here&#x27;s the CME H100 contract in plain English, straight from the filing.">
+<link rel="canonical" href="https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html">
+<meta name="theme-color" content="#05070A">
+<meta name="author" content="Lakshmi Kavya Chunduri">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a GPU-hour futures contract actually is — Kavya">
+<meta property="og:description" content="Nobody gets a server. You get paid on a number. Here&#x27;s the CME H100 contract in plain English, straight from the filing.">
+<meta property="og:url" content="https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.nav nav a.on{color:var(--fg)}
+.post{max-width:720px;margin:0 auto;padding:120px var(--pad) 40px}
+.post header .kicker{margin-bottom:18px}
+.post h1{font-size:clamp(38px,5.4vw,62px);margin-bottom:22px}
+.post .dek{font:400 clamp(19px,1.7vw,22px)/1.45 var(--sans);color:var(--fg-2);letter-spacing:-.01em}
+.byline{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px var(--mono);color:var(--fg-3)}
+.byline b{color:var(--fg-2);font-weight:500}
+.prose{margin-top:34px}
+.prose p,.prose li{color:#D5DAE1;font-size:18px;line-height:1.72}
+.prose p{margin:0 0 22px}
+.prose h2{font-size:clamp(26px,3vw,34px);margin:48px 0 18px;letter-spacing:-.03em;line-height:1.1}
+.prose ul,.prose ol{margin:0 0 24px 22px}
+.prose li{margin-bottom:10px}
+.prose li::marker{color:var(--acc)}
+.prose a{color:var(--acc);text-decoration:underline;text-decoration-color:rgba(79,240,164,.4);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--acc)}
+.prose strong{color:var(--fg);font-weight:600}
+.exbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:14px;padding:22px 24px 6px;margin:8px 0 28px;font-family:var(--mono)}
+.exbox .ex{display:inline-block;margin-bottom:12px}
+.exbox p,.exbox li{font:400 15px/1.7 var(--mono);color:var(--fg-2)}
+.tbl{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);color:#D5DAE1;vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-family:var(--mono);color:var(--fg)}
+.next{margin-top:56px;border-top:1px solid var(--line)}
+.next .kicker{margin:26px 0 6px}
+.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
+.blog-foot{max-width:900px}
+.bloglist{max-width:900px;margin:0 auto;padding:120px var(--pad) 20px}
+.bloglist h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
+.bloglist .essays{margin-top:40px}
+.bloglist .essays .d{font:400 15px/1.5 var(--sans);color:var(--fg-2);max-width:62ch}
+@media (max-width:900px){.nav nav{gap:16px}.post,.bloglist{padding-top:96px}.prose p,.prose li{font-size:17px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What a GPU-hour futures contract actually is", "description": "Nobody gets a server. You get paid on a number. Here's the CME H100 contract in plain English, straight from the filing.", "datePublished": "2026-12-01", "url": "https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html", "mainEntityOfPage": "https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html", "inLanguage": "en", "wordCount": 795, "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "alternateName": "Kavya", "url": "https://kavyachunduri.com/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Kavya, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+    <span>Kavya</span>
+  </a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/blog/" class="on">Writing</a><a href="/#contact" class="nav__cta">Contact</a></nav>
+</header>
+<main id="main">
+<article class="post">
+  <header>
+    <p class="kicker kicker--acc">Explainer · CME GPU1</p>
+    <h1>What a GPU-hour futures contract actually is</h1>
+    <p class="dek">Nobody gets a server. You get paid on a number. Here&#x27;s the CME H100 contract in plain English, straight from the filing.</p>
+    <div class="byline"><span>By <b>Lakshmi Kavya Chunduri</b></span><span>December 1, 2026</span><span>3 min read</span></div>
+  </header>
+  <div class="prose">
+<p>A GPU future is not a GPU. Nobody receives a server, a login or a single hour of compute. It's a contract on a number, a published rental price, and it settles in cash.</p>
+<p>That one idea clears up most of the confusion I see online. Here's what CME's proposed H100 contract, code <strong>GPU1</strong>, actually says, with every term taken from the exchange's own documents.</p>
+<h2>The contract in one sentence</h2>
+<p>GPU1 pays the difference between the price you traded at and the average H100 rental price for a month, multiplied by 730 GPU-hours.</p>
+<h2>The specs, in plain English</h2>
+<div class="tbl"><table><thead><tr><th>Term</th><th>What it says</th><th>What it means</th></tr></thead><tbody><tr><td>Code</td><td>GPU1 (H100); GPU2 is the B200 version</td><td>The ticker you'd see on screen</td></tr><tr><td>Size</td><td>730 GPU-hours</td><td>One GPU running for an average month (8,760 hours a year ÷ 12)</td></tr><tr><td>Price</td><td>US dollars and cents per GPU-hour</td><td>Quoted like a rental rate, e.g. "$3.05"</td></tr><tr><td>Tick</td><td>$0.01 = $7.30 per contract</td><td>A $1.00 move = $730 per contract</td></tr><tr><td>Months</td><td>36 consecutive monthly contracts</td><td>You can lock in prices up to three years out</td></tr><tr><td>Settlement</td><td>Financial (cash)</td><td>No hardware moves, ever</td></tr><tr><td>Last trade</td><td>Last business day of the month</td><td>Then the final price is calculated</td></tr><tr><td>Block trades</td><td>Minimum 5 contracts</td><td>Large private deals can be reported to the exchange</td></tr></tbody></table></div>
+<p>Sources: <a href="https://www.cmegroup.com/markets/energy/power/compute-futures.html" rel="noopener" target="_blank">CME Compute futures page</a> and <a href="https://www.cmegroup.com/content/dam/cmegroup/notices/ser/2026/09/ser-9785r.pdf" rel="noopener" target="_blank">CME SER #9785R, Sep 25, 2026</a>.</p>
+<h2>Read the settlement line twice</h2>
+<p>The most important sentence is in NYMEX rulebook chapter 1045, filed with the CFTC. The final price is <a href="https://www.cmegroup.com/market-regulation/rule-filings/2026/8/26-370.pdf" rel="noopener" target="_blank">the arithmetic average of the Silicon Data H100 Rental Index (SD-H100) on-demand settlement prices for each Business Day during the contract month</a>. Three things are hiding in there:</p>
+<ul><li><strong>It's an average.</strong> One spike on the last day barely moves the payout. That protects against someone trying to push the price at expiry.</li><li><strong>It's business days.</strong> Weekend rental prices don't enter the average, even though GPUs rent out seven days a week.</li><li><strong>It's a specific reading.</strong> The filing points to a US, on-demand configuration of the index. An <a href="https://pearlixa.com/insights/compute-futures-wait-for-january" rel="noopener" target="_blank">independent review</a> points out that this exact series isn't on Silicon Data's public page, which shows a headline neo-cloud reading. So the number in the news may not be the exact number that settles the contract.</li></ul>
+<h2>How it compares to the ICE version</h2>
+<p>ICE and Ornn have announced a rival H100 contract, <strong>HPR</strong>. Per <a href="https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_Exchange_Notice_ORNN_Compute_4Q2026_20260929.pdf" rel="noopener" target="_blank">ICE's September 29 notice</a>:</p>
+<ul><li>Size is <strong>the number of hours in the month</strong> (744 in a 31-day month), not a fixed 730.</li><li>Prices move in <strong>$0.001</strong> steps, ten times finer than CME's.</li><li>Up to <strong>24 months</strong> are listed, versus CME's 36.</li><li>It settles on the average of daily prices built from <strong>Ornn's hourly index</strong>, which Ornn describes as built from executed trades.</li></ul>
+<p>Two exchanges, two indexes, two contract sizes. Anyone trading both will need to keep them carefully apart.</p>
+<h2>Where it stands today</h2>
+<p>GPU1 is <strong>not trading yet</strong>. NYMEX submitted it for CFTC approval on August 11. The CFTC extended the review for "novel or complex issues", and on November 4 NYMEX agreed to <a href="https://www.cftc.gov/filings/documents/2026/orgdcmnymexvolexten261105.pdf" rel="noopener" target="_blank">a further extension to January 8, 2027</a>. The CFTC also ran a <a href="https://www.federalregister.gov/documents/2026/08/21/2026-17163/request-for-comment-on-the-listing-of-compute-derivatives-contracts" rel="noopener" target="_blank">public request for comment</a> on compute derivatives. It asked, among other things, whether a provider could move an index by changing its posted rates. ICE has set no listing date.</p>
+<p>Meanwhile the underlying price kept moving. Silicon Data's neo-cloud H100 reading went from <a href="https://www.silicondata.com/products/silicon-index/h100" rel="noopener" target="_blank">$2.92 on October 31 to $3.08 on November 29</a>. And on November 26, Polymarket launched an <a href="https://docs.polymarket.com/perps/learn-about-trading/markets/compute" rel="noopener" target="_blank">H100 perpetual contract</a> priced off Ornn's index. People want to trade this exposure now, with or without the CME contract.</p>
+<h2>A worked example</h2>
+<aside class="exbox"><span class="ex">Example</span><p><strong>Example (illustrative numbers, not a market quote):</strong> You buy 1 GPU1 contract for next June at $3.00. June's business-day index prices average $3.25. You receive (3.25 − 3.00) × 730 = <strong>$182.50</strong>. If they average $2.80 instead, you pay (3.00 − 2.80) × 730 = <strong>$146</strong>. Along the way, gains and losses move daily as margin.</p></aside>
+<p>If you also rent one H100 for that month, the futures payout roughly offsets the change in your rental bill. "Roughly", because your provider's price isn't the index. That gap is called basis, and it's the subject of my next essay.</p>
+<h2>Takeaway</h2>
+<p>A GPU-hour future is a cash bet on a published average, not a reservation for hardware. Before you trade one, or build a product on top of one, know three things: which index, which days, and which configuration. The contract is only as clear as that one settlement sentence.</p>
+  </div>
+  <nav class="next" aria-label="More writing">
+    <p class="kicker">Read next</p>
+    <ol class="essays"><li><a href="/blog/who-should-hedge-compute.html"><span class="t">Who should hedge compute, and how</span><span class="m">Essay · December 1, 2026</span></a></li></ol>
+    <a class="link" href="/blog/">All writing →</a>
+  </nav>
+</article>
+</main>
+<footer class="post-foot"><span>© 2026 Lakshmi Kavya Chunduri</span><span>Personal views. Not investment advice.</span><span><a href="/">kavyachunduri.com</a></span></footer>
+</body>
+</html>
