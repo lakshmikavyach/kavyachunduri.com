@@ -45,7 +45,7 @@
 .tbl td:first-child{font-family:var(--mono);color:var(--fg)}
 .next{margin-top:56px;border-top:1px solid var(--line)}
 .next .kicker{margin:26px 0 6px}
-.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
+.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;flex-direction:column;align-items:stretch;gap:8px;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
 .blog-foot{max-width:900px}
 .bloglist{max-width:900px;margin:0 auto;padding:120px var(--pad) 20px}
 .bloglist h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
@@ -77,7 +77,7 @@
 <p>That matters right now, because compute is about to go through the same process. CME has filed futures on GPU rental prices, and ICE has announced its own. Both are waiting on the regulator. Before the first contract trades, it's worth asking what happens after the trade, because that's where new markets usually stumble.</p>
 <h2>A trade is a promise</h2>
 <p>When two sides agree a trade, nothing has happened yet except a promise. Someone has to write down exactly what was promised: which contract, which month, how many units, at what price. If one detail is wrong (the wrong month, a unit mix-up), the trade looks fine on day one and turns into a dispute on day thirty.</p>
-<p>For GPU futures, even the unit isn't the same everywhere. CME's contract is a fixed <a href="https://www.cmegroup.com/markets/energy/power/compute-futures.html" rel="noopener" target="_blank">730 GPU-hours</a>. ICE's planned contract is <a href="https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_Exchange_Notice_ORNN_Compute_4Q2026_20260929.pdf" rel="noopener" target="_blank">the number of hours in the contract month</a>, so it changes with the calendar. Same idea, two different sizes. Every system that books these trades has to get that right on day one.</p>
+<p>For GPU futures, even the unit isn't the same everywhere. CME's contract is a fixed <a href="https://www.cmegroup.com/markets/energy/power/compute-futures.html" rel="noopener" target="_blank">730 GPU-hours</a>. ICE's planned contract is <a href="https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_Exchange_Notice_ORNN_Compute_4Q2026_20260929.pdf" rel="noopener" target="_blank">the number of hours in the contract month</a>, so it changes with the calendar. Same idea, two different sizes. Anyone who records these trades, from the exchange to a buyer's own finance team, has to get that right on day one.</p>
 <h2>Clearing: nobody has to trust anybody</h2>
 <p>On a futures exchange, a clearing house steps into the middle of every trade. The buyer's counterparty becomes the clearing house, and so does the seller's. That's what lets a startup and a data center trade without knowing each other.</p>
 <p>The price of that safety is margin. Each side posts collateral up front, and the clearing house can ask for more.</p>
@@ -88,7 +88,7 @@
 <p>AI startups manage cash runway carefully. Any startup that hedges compute needs a margin budget as well as a view on price.</p>
 <h2>Settlement: the one number everybody lives with</h2>
 <p>At the end of the month, the contract pays out in cash against a final settlement price. No GPUs change hands. For CME's H100 contract (GPU1), the rulebook defines that price as <a href="https://www.cmegroup.com/market-regulation/rule-filings/2026/8/26-370.pdf" rel="noopener" target="_blank">the arithmetic average of the Silicon Data H100 Rental Index on-demand settlement prices for each Business Day of the contract month</a>.</p>
-<p>Averaging is smart. It makes it much harder for anyone to push the price on a single day. But it raises the questions operations teams always ask:</p>
+<p>Averaging is smart. It makes it much harder for anyone to push the price on a single day. But it raises a few practical questions that need answers before the first trade:</p>
 <ul><li><strong>What if the index isn't published one day?</strong> An independent review <a href="https://pearlixa.com/insights/compute-futures-wait-for-january" rel="noopener" target="_blank">noted</a> that Silicon Data's public H100 page showed no daily values between September 29 and October 16 this year. A live contract needs a written answer for a gap like that before it happens.</li><li><strong>What if a value is corrected later?</strong> Every benchmark needs a restatement rule: how late a fix can come, and whether it changes a settled contract. Polymarket's new H100 perpetual <a href="https://docs.polymarket.com/perps/learn-about-trading/markets/compute" rel="noopener" target="_blank">writes its answer down</a>: a corrected print is used from the next update, and past trades and funding aren't revised. That's the level of detail a contract needs.</li><li><strong>Whose calendar?</strong> GPUs rent out on weekends. The CME average counts business days. Hedgers should know which days their payout actually reflects.</li></ul>
 <p>The industry is already asking for this. In its <a href="https://www.fia.org/sites/default/files/2026-10/FIA%20Comment%20Letter%20-%20RFC%20on%20the%20Listing%20of%20Compute%20Derivatives%20Contracts%20%28RIN%203038-AF77%29.pdf" rel="noopener" target="_blank">comment letter to the CFTC</a>, the Futures Industry Association asked for strong index governance and for the regulator to be able to see index input data.</p>
 <h2>What compute futures will need</h2>
@@ -105,7 +105,10 @@
   </nav>
 </article>
 </main>
-<footer class="post-foot"><span>© 2026 Lakshmi Kavya Chunduri</span><span>Personal views. Not investment advice.</span><span><a href="/">kavyachunduri.com</a></span></footer>
+<footer class="post-foot">
+  <div class="foot__row"><span>© 2026 Lakshmi Kavya Chunduri</span><span>Noticed by <a href="https://domainarrivals.com/issues/2026-12-02/domains/kavyachunduri-com/" rel="noopener">Domain Arrivals</a> (Dec 2, 2026)</span><span><a href="/">kavyachunduri.com</a></span></div>
+  <p class="foot__legal">Independent research and education. Not a trading venue, broker, or investment advice. Prices shown are examples, not market quotes.</p>
+</footer>
 <script data-goatcounter="https://kavyachunduri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

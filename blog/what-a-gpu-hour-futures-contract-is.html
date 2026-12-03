@@ -45,7 +45,7 @@
 .tbl td:first-child{font-family:var(--mono);color:var(--fg)}
 .next{margin-top:56px;border-top:1px solid var(--line)}
 .next .kicker{margin:26px 0 6px}
-.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
+.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;flex-direction:column;align-items:stretch;gap:8px;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
 .blog-foot{max-width:900px}
 .bloglist{max-width:900px;margin:0 auto;padding:120px var(--pad) 20px}
 .bloglist h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
@@ -103,7 +103,10 @@
   </nav>
 </article>
 </main>
-<footer class="post-foot"><span>© 2026 Lakshmi Kavya Chunduri</span><span>Personal views. Not investment advice.</span><span><a href="/">kavyachunduri.com</a></span></footer>
+<footer class="post-foot">
+  <div class="foot__row"><span>© 2026 Lakshmi Kavya Chunduri</span><span>Noticed by <a href="https://domainarrivals.com/issues/2026-12-02/domains/kavyachunduri-com/" rel="noopener">Domain Arrivals</a> (Dec 2, 2026)</span><span><a href="/">kavyachunduri.com</a></span></div>
+  <p class="foot__legal">Independent research and education. Not a trading venue, broker, or investment advice. Prices shown are examples, not market quotes.</p>
+</footer>
 <script data-goatcounter="https://kavyachunduri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
