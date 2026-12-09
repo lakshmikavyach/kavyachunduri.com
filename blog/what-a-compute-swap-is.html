@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a compute swap is (and why a startup would want one) — Kavya</title>
+<meta name="description" content="A swap lets you trade a floating GPU-hour price for a fixed one, with no exchange needed. How it works, how it differs from a future, and what to check before you sign.">
+<link rel="canonical" href="https://kavyachunduri.com/blog/what-a-compute-swap-is.html">
+<meta name="theme-color" content="#05070A">
+<meta name="author" content="Lakshmi Kavya Chunduri">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a compute swap is (and why a startup would want one) — Kavya">
+<meta property="og:description" content="A swap lets you trade a floating GPU-hour price for a fixed one, with no exchange needed. How it works, how it differs from a future, and what to check before you sign.">
+<meta property="og:url" content="https://kavyachunduri.com/blog/what-a-compute-swap-is.html">
+<meta property="og:site_name" content="Kavya — Lakshmi Kavya Chunduri">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kavyachunduri.com/og-compute-swap.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What a compute swap is (and why a startup would want one) — Kavya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What a compute swap is (and why a startup would want one) — Kavya">
+<meta name="twitter:description" content="A swap lets you trade a floating GPU-hour price for a fixed one, with no exchange needed. How it works, how it differs from a future, and what to check before you sign.">
+<meta name="twitter:image" content="https://kavyachunduri.com/og-compute-swap.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Kavya — Writing" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:author" content="Lakshmi Kavya Chunduri">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.nav nav a.on{color:var(--fg)}
+.post{max-width:720px;margin:0 auto;padding:120px var(--pad) 40px}
+.post header .kicker{margin-bottom:18px}
+.post h1{font-size:clamp(38px,5.4vw,62px);margin-bottom:22px}
+.post .dek{font:400 clamp(19px,1.7vw,22px)/1.45 var(--sans);color:var(--fg-2);letter-spacing:-.01em}
+.byline{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px var(--mono);color:var(--fg-3)}
+.byline b{color:var(--fg-2);font-weight:500}
+.prose{margin-top:34px}
+.prose p,.prose li{color:#D5DAE1;font-size:18px;line-height:1.72}
+.prose p{margin:0 0 22px}
+.prose h2{font-size:clamp(26px,3vw,34px);margin:48px 0 18px;letter-spacing:-.03em;line-height:1.1}
+.prose ul,.prose ol{margin:0 0 24px 22px}
+.prose li{margin-bottom:10px}
+.prose li::marker{color:var(--acc)}
+.prose a{color:var(--acc);text-decoration:underline;text-decoration-color:rgba(79,240,164,.4);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--acc)}
+.prose strong{color:var(--fg);font-weight:600}
+.exbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:14px;padding:22px 24px 6px;margin:8px 0 28px;font-family:var(--mono)}
+.exbox .ex{display:inline-block;margin-bottom:12px}
+.exbox p,.exbox li{font:400 15px/1.7 var(--mono);color:var(--fg-2)}
+.tbl{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);color:#D5DAE1;vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-family:var(--mono);color:var(--fg)}
+.exbox .tbl th,.exbox .tbl td{padding:10px 8px;font-size:12.5px}.exbox .tbl td:first-child{font-size:12.5px}
+.next{margin-top:56px;border-top:1px solid var(--line)}
+.next .kicker{margin:26px 0 6px}
+.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;flex-direction:column;align-items:stretch;gap:8px;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
+.blog-foot{max-width:900px}
+.bloglist{max-width:900px;margin:0 auto;padding:120px var(--pad) 20px}
+.bloglist h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
+.bloglist .essays{margin-top:40px}
+.bloglist .essays .d{font:400 15px/1.5 var(--sans);color:var(--fg-2);max-width:62ch}
+@media (max-width:900px){.nav nav{gap:16px}.post,.bloglist{padding-top:96px}.prose p,.prose li{font-size:17px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What a compute swap is (and why a startup would want one)", "description": "A swap lets you trade a floating GPU-hour price for a fixed one, with no exchange needed. How it works, how it differs from a future, and what to check before you sign.", "datePublished": "2026-12-08", "url": "https://kavyachunduri.com/blog/what-a-compute-swap-is.html", "mainEntityOfPage": "https://kavyachunduri.com/blog/what-a-compute-swap-is.html", "inLanguage": "en", "wordCount": 820, "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "alternateName": "Kavya", "url": "https://kavyachunduri.com/"}, "dateModified": "2026-12-08", "image": "https://kavyachunduri.com/og-compute-swap.png", "isAccessibleForFree": true, "publisher": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "url": "https://kavyachunduri.com/"}, "timeRequired": "PT4M"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Kavya, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+    <span>Kavya</span>
+  </a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/blog/" class="on">Writing</a><a href="/#contact" class="nav__cta">Contact</a></nav>
+</header>
+<main id="main">
+<article class="post">
+  <header>
+    <p class="kicker kicker--acc">Explainer · Swaps</p>
+    <h1>What a compute swap is (and why a startup would want one)</h1>
+    <p class="dek">A swap lets you trade a floating GPU-hour price for a fixed one, with no exchange needed. How it works, how it differs from a future, and what to check before you sign.</p>
+    <div class="byline"><span>By <b>Lakshmi Kavya Chunduri</b></span><span>December 8, 2026</span><span>4 min read</span></div>
+  </header>
+  <div class="prose">
+<p>Your GPU bill can swing every month, even when your budget can't.</p>
+<p>A compute swap is a private contract that turns the swinging number into a fixed one. You keep renting chips from the same cloud. The swap only settles the price difference in cash.</p>
+<h2>Fixed versus floating, in one minute</h2>
+<p><strong>Floating</strong> is the price that moves: a published GPU-hour rate, averaged over the month. For scale, Ornn's published H100 price <a href="https://data.ornn.com/markets/compare/h100-sxm-vs-b200" rel="noopener" target="_blank">settled at $2.96 on December 7</a>, and the B200 at $8.67.</p>
+<p><strong>Fixed</strong> is a price the two sides agree today, for a set number of GPU-hours over a set number of months.</p>
+<p>Each period, they net the difference. If the floating rate prints above the fixed one, the other side pays you. If it prints below, you pay them. Either way your cost lands near the fixed number. Companies have used this idea for years on interest rates and fuel. The new part is GPU time. Ornn's research team describes a swap the same way: <a href="https://data.ornn.com/publications/introduction-to-compute-markets-3" rel="noopener" target="_blank">an agreed rental rate exchanged for the published average over a set number of GPU-hours</a>, with terms negotiated privately.</p>
+<h2>A worked example</h2>
+<aside class="exbox"><span class="ex">Example</span><p><strong>Example (illustrative numbers, not a market quote or an offer):</strong> A startup rents 10 GPUs around the clock. An average month has about 730 hours (24 × 365 ÷ 12), so that is 7,300 GPU-hours a month. It enters a three-month swap at a fixed <strong>$3.00</strong> per GPU-hour, settled in cash each month against the floating rate. Assume its cloud invoice matches that rate.</p>
+<div class="tbl"><table><thead><tr><th>Month</th><th>Floating rate</th><th>Cloud bill</th><th>Swap cash</th><th>All-in cost</th></tr></thead><tbody><tr><td>1</td><td>$3.40</td><td>$24,820</td><td>receives $2,920</td><td><strong>$21,900</strong></td></tr><tr><td>2</td><td>$2.80</td><td>$20,440</td><td>pays $1,460</td><td><strong>$21,900</strong></td></tr><tr><td>3</td><td>$2.90</td><td>$21,170</td><td>pays $730</td><td><strong>$21,900</strong></td></tr></tbody></table></div>
+<p>The bill moved by $4,380 between the best and worst month. The all-in cost didn't move at all.</p></aside>
+<p>Notice what you give up. In month 2, rent got cheaper and the swap took the saving back. A swap protects your budget. It does not make compute cheaper.</p>
+<h2>How a swap differs from a future</h2>
+<p>A future is the standardized, exchange-traded version. A swap is the private, custom one.</p>
+<ul><li><strong>No exchange is required.</strong> Two parties can agree terms directly, or through a dealer. <a href="https://www.falconx.io/newsroom/falconx-executes-first-otc-compute-forward-trade" rel="noopener" target="_blank">FalconX announced the first over-the-counter compute swap in May 2026</a>, though its release did not disclose size or terms.</li><li><strong>You choose the terms.</strong> Size, length, which published rate, and when cash moves are all negotiated.</li><li><strong>You take the other side's credit risk.</strong> With a listed future, a clearing house stands in the middle. In a typical private swap, if the other side can't pay, you still owe your cloud bill.</li><li><strong>Cash timing is up to you.</strong> Exchange futures move gains and losses in cash <a href="https://data.ornn.com/publications/introduction-to-compute-markets-3" rel="noopener" target="_blank">at least daily</a>. A swap can settle monthly, or at the end. Collateral along the way is something you negotiate. (My essay on <a href="/blog/why-derivatives-break-after-the-trade.html">margin cash after the trade</a> shows why that matters.)</li></ul>
+<p>Listed GPU futures are still waiting. The CFTC's record shows CME's filing as <a href="https://www.cftc.gov/IndustryOversight/IndustryFilings/TradingOrganizationProducts/62544" rel="noopener" target="_blank">"Approval Pending," with the review extended to January 8, 2027</a>. ICE's September 29 notice said its contracts had <a href="https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_Exchange_Notice_ORNN_Compute_4Q2026_20260929.pdf" rel="noopener" target="_blank">no listing date</a>. A swap is the tool you can talk about today.</p>
+<h2>Three questions before you sign</h2>
+<p><strong>1. Which published rate does it follow, and what if it stops?</strong> Your hedge pays on that rate, not on your invoice. If the two drift apart, the gap is your basis risk, which I explain in <a href="/blog/who-should-hedge-compute.html">who should hedge compute</a>. Ask what happens if the rate is late, corrected or discontinued.</p>
+<p><strong>2. Who is on the other side, and what do they post?</strong> Analyst Dave Friedman <a href="https://davefriedman.substack.com/p/spot-to-futures-the-steps-compute" rel="noopener" target="_blank">argues that credit is the real limit on private compute deals</a>: each side relies on the other's credit for the length of the deal, and collateral is hardest to post exactly when it is needed. Ask who holds collateral, how much, and when it can be called.</p>
+<p><strong>3. When does cash change hands?</strong> Monthly, or at the end? A swap that settles only at the end can build up a large payment you must find in one go. Put it in your cash plan before you sign.</p>
+<p>I have not found a public list of who offers compute swaps today, or standard terms. Most private deals are not published. Have a lawyer read the actual contract.</p>
+<h2>Takeaway</h2>
+<p>A compute swap turns a floating GPU-hour bill into a planned one, without waiting for an exchange. You still rent chips as usual; the swap settles the difference in cash. Before you sign, know which rate it follows, who is on the other side, and when cash is due.</p>
+<p><em>This is education from public sources, not investment or legal advice. All prices in the example are illustrative.</em></p>
+  </div>
+  <nav class="next" aria-label="More writing">
+    <p class="kicker">Read next</p>
+    <ol class="essays"><li><a href="/blog/who-should-hedge-compute.html"><span class="t">Who should hedge compute, and how</span><span class="m">Essay · December 1, 2026</span></a></li><li><a href="/blog/what-a-gpu-hour-futures-contract-is.html"><span class="t">What a GPU-hour futures contract actually is</span><span class="m">Essay · December 1, 2026</span></a></li></ol>
+    <a class="link" href="/blog/">All writing →</a>
+  </nav>
+</article>
+</main>
+<footer class="post-foot">
+  <div class="foot__row"><span>© 2026 Lakshmi Kavya Chunduri</span><span><a href="/feed.xml">RSS</a></span><span><a href="/">kavyachunduri.com</a></span></div>
+  <p class="foot__legal">Independent research and education. Not a trading venue, broker, or investment advice. Prices shown are examples, not market quotes.</p>
+</footer>
+<script data-goatcounter="https://kavyachunduri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -8,11 +8,23 @@
 <link rel="canonical" href="https://kavyachunduri.com/blog/">
 <meta name="theme-color" content="#05070A">
 <meta name="author" content="Lakshmi Kavya Chunduri">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Writing — Kavya">
 <meta property="og:description" content="Essays by Lakshmi Kavya Chunduri on the derivatives trade lifecycle and compute (GPU) markets, in plain language.">
 <meta property="og:url" content="https://kavyachunduri.com/blog/">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Kavya — Lakshmi Kavya Chunduri">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kavyachunduri.com/og-default.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Writing — Kavya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Writing — Kavya">
+<meta name="twitter:description" content="Essays by Lakshmi Kavya Chunduri on the derivatives trade lifecycle and compute (GPU) markets, in plain language.">
+<meta name="twitter:image" content="https://kavyachunduri.com/og-default.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Kavya — Writing" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
@@ -53,7 +65,7 @@
 .bloglist .essays .d{font:400 15px/1.5 var(--sans);color:var(--fg-2);max-width:62ch}
 @media (max-width:900px){.nav nav{gap:16px}.post,.bloglist{padding-top:96px}.prose p,.prose li{font-size:17px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Kavya \u2014 Writing", "url": "https://kavyachunduri.com/blog/", "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri"}, "blogPost": [{"@type": "BlogPosting", "headline": "Why derivatives break after the trade", "url": "https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html", "datePublished": "2026-12-01"}, {"@type": "BlogPosting", "headline": "What a GPU-hour futures contract actually is", "url": "https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html", "datePublished": "2026-12-01"}, {"@type": "BlogPosting", "headline": "Who should hedge compute, and how", "url": "https://kavyachunduri.com/blog/who-should-hedge-compute.html", "datePublished": "2026-12-01"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Kavya — Writing", "url": "https://kavyachunduri.com/blog/", "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri"}, "blogPost": [{"@type": "BlogPosting", "headline": "Why derivatives break after the trade", "url": "https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html", "datePublished": "2026-12-01"}, {"@type": "BlogPosting", "headline": "What a GPU-hour futures contract actually is", "url": "https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html", "datePublished": "2026-12-01"}, {"@type": "BlogPosting", "headline": "Who should hedge compute, and how", "url": "https://kavyachunduri.com/blog/who-should-hedge-compute.html", "datePublished": "2026-12-01"}, {"@type": "BlogPosting", "headline": "What a compute swap is (and why a startup would want one)", "url": "https://kavyachunduri.com/blog/what-a-compute-swap-is.html", "datePublished": "2026-12-08"}], "image": "https://kavyachunduri.com/og-default.png", "inLanguage": "en"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -68,13 +80,13 @@
 <section class="bloglist">
   <p class="kicker kicker--acc">Writing</p>
   <h1>Notes on compute<br>becoming a market.</h1>
-  <p class="dek" style="font-size:20px;color:var(--fg-2);max-width:52ch">Plain-language essays on derivatives after the trade, GPU-hour futures, and who should hedge compute. My own research and learning.</p>
+  <p class="dek" style="font-size:20px;color:var(--fg-2);max-width:52ch">Plain-language essays on derivatives after the trade, GPU-hour futures, who should hedge compute, and compute swaps. My own research and learning.</p>
   <ol class="essays"><li><a href="/blog/why-derivatives-break-after-the-trade.html"><span class="m">Trade lifecycle · Compute futures · December 1, 2026</span><span class="t">Why derivatives break after the trade</span><span class="d">The price gets the headlines. The weeks after the trade decide whether anyone gets paid. Compute futures are about to learn this.</span></a></li><li><a href="/blog/what-a-gpu-hour-futures-contract-is.html"><span class="m">Explainer · CME GPU1 · December 1, 2026</span><span class="t">What a GPU-hour futures contract actually is</span><span class="d">Nobody gets a server. You get paid on a number. Here&#x27;s the CME H100 contract in plain English, straight from the filing.</span></a></li><li><a href="/blog/who-should-hedge-compute.html"><span class="m">Hedging · Basis risk · December 1, 2026</span><span class="t">Who should hedge compute, and how</span><span class="d">Startups, GPU clouds and lenders all carry compute price risk, in opposite directions. A simple guide to hedging it, and the gap most people miss.</span></a></li>
-  </ol>
+  <li><a href="/blog/what-a-compute-swap-is.html"><span class="m">Explainer · Swaps · December 8, 2026</span><span class="t">What a compute swap is (and why a startup would want one)</span><span class="d">A swap lets you trade a floating GPU-hour price for a fixed one, with no exchange needed. How it works, how it differs from a future, and what to check before you sign.</span></a></li></ol>
 </section>
 </main>
 <footer class="blog-foot">
-  <div class="foot__row"><span>© 2026 Lakshmi Kavya Chunduri</span><span><a href="/">kavyachunduri.com</a></span></div>
+  <div class="foot__row"><span>© 2026 Lakshmi Kavya Chunduri</span><span><a href="/feed.xml">RSS</a></span><span><a href="/">kavyachunduri.com</a></span></div>
   <p class="foot__legal">Independent research and education. Not a trading venue, broker, or investment advice. Prices shown are examples, not market quotes.</p>
 </footer>
 <script data-goatcounter="https://kavyachunduri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
