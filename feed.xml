@@ -6,7 +6,28 @@
     <atom:link href="https://kavyachunduri.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Plain-language essays by Lakshmi Kavya Chunduri on the derivatives trade lifecycle and compute (GPU) markets. Independent research and education.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 12:00:00 -0500</lastBuildDate>
+    <item>
+      <title>Reserved or on-demand GPUs: the one number to check first</title>
+      <link>https://kavyachunduri.com/blog/reserved-vs-on-demand-gpus.html</link>
+      <guid isPermaLink="true">https://kavyachunduri.com/blog/reserved-vs-on-demand-gpus.html</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 -0500</pubDate>
+      <description>A reserved GPU bills every hour, used or not. One division tells you how busy it has to be before reserving beats paying by the hour.</description>
+    </item>
+    <item>
+      <title>Why a GPU's book life and its resale value are different numbers</title>
+      <link>https://kavyachunduri.com/blog/gpu-book-life-vs-resale-value.html</link>
+      <guid isPermaLink="true">https://kavyachunduri.com/blog/gpu-book-life-vs-resale-value.html</guid>
+      <pubDate>Wed, 09 Dec 2026 11:00:00 -0500</pubDate>
+      <description>Six years on the books, a different story on the used market. Three clocks run on every GPU, and mixing them up is how the depreciation debate gets confusing.</description>
+    </item>
+    <item>
+      <title>How lenders decide how much to lend against a GPU</title>
+      <link>https://kavyachunduri.com/blog/how-lenders-value-gpus-as-collateral.html</link>
+      <guid isPermaLink="true">https://kavyachunduri.com/blog/how-lenders-value-gpus-as-collateral.html</guid>
+      <pubDate>Wed, 09 Dec 2026 10:00:00 -0500</pubDate>
+      <description>A lender asks one question: if the borrower stops paying, what could I sell these GPUs for? The answer shapes how much a GPU provider can borrow.</description>
+    </item>
     <item>
       <title>What a compute swap is (and why a startup would want one)</title>
       <link>https://kavyachunduri.com/blog/what-a-compute-swap-is.html</link>

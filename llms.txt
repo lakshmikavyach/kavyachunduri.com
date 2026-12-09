@@ -7,14 +7,20 @@
 - Compute futures, including CME Group's proposed GPU1 (Silicon Data H100 Rental Index) futures: 730 GPU-hours per contract, $0.01 tick = $7.30, cash-settled on the monthly average of the index, pending CFTC review
 - Why data centers, AI startups and lenders might hedge GPU-hour prices
 - Compute swaps: fixed-for-floating GPU-hour contracts, and what to check before signing one
+- GPU financing: how lenders size loans against GPU servers (advance rates, orderly vs forced liquidation value)
+- GPU depreciation: accounting life vs physical life vs resale value
+- Reserved vs on-demand GPU capacity: break-even utilization
 
 ## Pages
 - [Home](https://kavyachunduri.com/): overview, example trade lifecycle, example forward curve, writing, contact
-- [Writing](https://kavyachunduri.com/blog/): essays on the trade lifecycle, GPU-hour futures, and hedging compute
+- [Writing](https://kavyachunduri.com/blog/): essays on the trade lifecycle, GPU-hour futures, hedging, swaps, GPU loans, depreciation and reserved capacity
 - [Why derivatives break after the trade](https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html) (Dec 1, 2026)
 - [What a GPU-hour futures contract actually is](https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html) (Dec 1, 2026)
 - [Who should hedge compute, and how](https://kavyachunduri.com/blog/who-should-hedge-compute.html) (Dec 1, 2026)
 - [What a compute swap is (and why a startup would want one)](https://kavyachunduri.com/blog/what-a-compute-swap-is.html) (Dec 8, 2026)
+- [How lenders decide how much to lend against a GPU](https://kavyachunduri.com/blog/how-lenders-value-gpus-as-collateral.html) (Dec 9, 2026)
+- [Why a GPU's book life and its resale value are different numbers](https://kavyachunduri.com/blog/gpu-book-life-vs-resale-value.html) (Dec 9, 2026)
+- [Reserved or on-demand GPUs: the one number to check first](https://kavyachunduri.com/blog/reserved-vs-on-demand-gpus.html) (Dec 9, 2026)
 - [RSS feed](https://kavyachunduri.com/feed.xml)
 
 ## Notes
