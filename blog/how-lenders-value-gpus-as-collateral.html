@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How lenders decide how much to lend against a GPU — Kavya</title>
+<meta name="description" content="A lender asks one question: if the borrower stops paying, what could I sell these GPUs for? The answer shapes how much a GPU provider can borrow.">
+<link rel="canonical" href="https://kavyachunduri.com/blog/how-lenders-value-gpus-as-collateral.html">
+<meta name="theme-color" content="#05070A">
+<meta name="author" content="Lakshmi Kavya Chunduri">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How lenders decide how much to lend against a GPU — Kavya">
+<meta property="og:description" content="A lender asks one question: if the borrower stops paying, what could I sell these GPUs for? The answer shapes how much a GPU provider can borrow.">
+<meta property="og:url" content="https://kavyachunduri.com/blog/how-lenders-value-gpus-as-collateral.html">
+<meta property="og:site_name" content="Kavya — Lakshmi Kavya Chunduri">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kavyachunduri.com/og-gpu-collateral.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How lenders decide how much to lend against a GPU — Kavya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How lenders decide how much to lend against a GPU — Kavya">
+<meta name="twitter:description" content="A lender asks one question: if the borrower stops paying, what could I sell these GPUs for? The answer shapes how much a GPU provider can borrow.">
+<meta name="twitter:image" content="https://kavyachunduri.com/og-gpu-collateral.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Kavya — Writing" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:author" content="Lakshmi Kavya Chunduri">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.nav nav a.on{color:var(--fg)}
+.post{max-width:720px;margin:0 auto;padding:120px var(--pad) 40px}
+.post header .kicker{margin-bottom:18px}
+.post h1{font-size:clamp(38px,5.4vw,62px);margin-bottom:22px}
+.post .dek{font:400 clamp(19px,1.7vw,22px)/1.45 var(--sans);color:var(--fg-2);letter-spacing:-.01em}
+.byline{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px var(--mono);color:var(--fg-3)}
+.byline b{color:var(--fg-2);font-weight:500}
+.prose{margin-top:34px}
+.prose p,.prose li{color:#D5DAE1;font-size:18px;line-height:1.72}
+.prose p{margin:0 0 22px}
+.prose h2{font-size:clamp(26px,3vw,34px);margin:48px 0 18px;letter-spacing:-.03em;line-height:1.1}
+.prose ul,.prose ol{margin:0 0 24px 22px}
+.prose li{margin-bottom:10px}
+.prose li::marker{color:var(--acc)}
+.prose a{color:var(--acc);text-decoration:underline;text-decoration-color:rgba(79,240,164,.4);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--acc)}
+.prose strong{color:var(--fg);font-weight:600}
+.exbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:14px;padding:22px 24px 6px;margin:8px 0 28px;font-family:var(--mono)}
+.exbox .ex{display:inline-block;margin-bottom:12px}
+.exbox p,.exbox li{font:400 15px/1.7 var(--mono);color:var(--fg-2)}
+.tbl{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);color:#D5DAE1;vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-family:var(--mono);color:var(--fg)}
+.exbox .tbl th,.exbox .tbl td{padding:10px 8px;font-size:12.5px}.exbox .tbl td:first-child{font-size:12.5px}
+.defbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:14px;padding:18px 22px 4px;margin:8px 0 28px}
+.defbox .ex{display:inline-block;margin-bottom:10px;color:var(--acc);border-color:rgba(79,240,164,.45)}
+.defbox p{font-size:17px;line-height:1.65;margin:0 0 14px}
+.faq{margin:0 0 24px}.faq dt{font:600 18px/1.4 var(--sans);color:var(--fg);margin-top:20px}.faq dd{margin:6px 0 0;color:#D5DAE1;font-size:17px;line-height:1.65}
+.next{margin-top:56px;border-top:1px solid var(--line)}
+.next .kicker{margin:26px 0 6px}
+.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;flex-direction:column;align-items:stretch;gap:8px;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
+.blog-foot{max-width:900px}
+.bloglist{max-width:900px;margin:0 auto;padding:120px var(--pad) 20px}
+.bloglist h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
+.bloglist .essays{margin-top:40px}
+.bloglist .essays .d{font:400 15px/1.5 var(--sans);color:var(--fg-2);max-width:62ch}
+@media (max-width:900px){.nav nav{gap:16px}.post,.bloglist{padding-top:96px}.prose p,.prose li{font-size:17px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How lenders decide how much to lend against a GPU", "description": "A lender asks one question: if the borrower stops paying, what could I sell these GPUs for? The answer shapes how much a GPU provider can borrow.", "datePublished": "2026-12-09", "url": "https://kavyachunduri.com/blog/how-lenders-value-gpus-as-collateral.html", "mainEntityOfPage": "https://kavyachunduri.com/blog/how-lenders-value-gpus-as-collateral.html", "inLanguage": "en", "wordCount": 847, "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "alternateName": "Kavya", "url": "https://kavyachunduri.com/"}, "dateModified": "2026-12-09", "image": "https://kavyachunduri.com/og-gpu-collateral.png", "isAccessibleForFree": true, "publisher": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "url": "https://kavyachunduri.com/"}, "timeRequired": "PT4M"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an advance rate on a GPU loan?", "acceptedAnswer": {"@type": "Answer", "text": "The share of the equipment's cost or appraised value that a lender will lend. For example, a 70% advance rate on $10 million of GPU servers is a $7 million loan and $3 million of borrower equity."}}, {"@type": "Question", "name": "What is orderly liquidation value?", "acceptedAnswer": {"@type": "Answer", "text": "What assets would bring in an orderly sale, valued by a party independent of the loan. The US bank regulator's asset-based lending handbook describes a sale over generally six to nine months, and is not written for GPUs."}}, {"@type": "Question", "name": "How much do lenders usually advance against GPUs?", "acceptedAnswer": {"@type": "Answer", "text": "American Compute, a GPU appraisal firm, says most GPU loans advance 50% to 80% of cost. That is one firm's summary, not a fixed rule."}}, {"@type": "Question", "name": "Why can loan-to-value rise even when the borrower pays on time?", "acceptedAnswer": {"@type": "Answer", "text": "Because the GPUs can lose value faster than the loan is repaid. In American Compute's hypothetical example, loan-to-value went from 70% to 84% after a year."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Kavya, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+    <span>Kavya</span>
+  </a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/blog/" class="on">Writing</a><a href="/#contact" class="nav__cta">Contact</a></nav>
+</header>
+<main id="main">
+<article class="post">
+  <header>
+    <p class="kicker kicker--acc">Explainer · GPU financing</p>
+    <h1>How lenders decide how much to lend against a GPU</h1>
+    <p class="dek">A lender asks one question: if the borrower stops paying, what could I sell these GPUs for? The answer shapes how much a GPU provider can borrow.</p>
+    <div class="byline"><span>By <b>Lakshmi Kavya Chunduri</b></span><span>December 9, 2026</span><span>4 min read</span></div>
+  </header>
+  <div class="prose">
+<p>I've been trying to understand how GPU clouds borrow so much against servers that get cheaper every year.</p>
+<p>The short version I've landed on: a lender doesn't lend against what a GPU cost. It lends against what the GPU could be sold for on a bad day.</p>
+<aside class="defbox"><span class="ex">Definition</span><p><strong>Advance rate:</strong> The share of the equipment's cost, or its appraised value, that a lender will lend. A 70% advance rate on $10 million of GPU servers is a $7 million loan and $3 million of the borrower's own money. (<a href="https://www.amcompute.com/glossary/advance-rate" rel="noopener" target="_blank">American Compute</a>)</p></aside>
+<h2>One server, three prices</h2>
+<p>I assumed a used GPU server had one price. Appraisers use three, as <a href="https://rillor.com/insights/how-lenders-value-gpu-collateral/report" rel="noopener" target="_blank">Rillor's November 2026 report on GPU collateral</a> lays out:</p>
+<ul><li><strong>Fair market value:</strong> what a willing buyer and a willing seller would agree.</li><li><strong>Orderly liquidation value:</strong> what the servers would bring in an orderly sale. The US bank regulator's asset-based lending handbook, which is not written for GPUs, describes this as a sale over generally six to nine months, valued by someone independent of the loan.</li><li><strong>Forced liquidation value:</strong> what they would bring in a fast sale.</li></ul>
+<p>Rillor gives one appraisal firm's October 2026 estimates for a used eight-GPU H100 server: <strong>$195,000, $173,000 and $126,000</strong>, in that order. The firm calls the two liquidation figures its own mapping, not a credentialed appraisal.</p>
+<p>By my arithmetic, the forced-sale figure is about 65% of fair market value. That gap is what a lender is protecting against.</p>
+<h2>From price to loan</h2>
+<p><a href="https://www.amcompute.com/glossary/advance-rate" rel="noopener" target="_blank">American Compute</a>, a GPU appraisal firm, says most GPU loans advance 50% to 80% of cost. It also makes a point I hadn't thought of: the base matters as much as the percentage.</p>
+<aside class="exbox"><span class="ex">Example</span><p><strong>Example from American Compute:</strong> the same B300 server was quoted at $550,000 and at $460,000. An 80% advance on the higher quote is $440,000, which is 96% of the lower price.</p></aside>
+<p>So a headline 80% can quietly become almost 100% of what the server is worth.</p>
+<h2>The cushion shrinks, even when everyone pays</h2>
+<p>This is the part that surprised me. American Compute gives a <a href="https://www.amcompute.com/glossary/loan-to-value" rel="noopener" target="_blank">hypothetical loan-to-value example</a>:</p>
+<aside class="exbox"><span class="ex">Example</span><p><strong>Hypothetical numbers:</strong> equipment costs $10.0M. The loan is 70%, or $7.0M. After 12 months the loan has been paid down 28%, to $5.04M. The GPUs are now worth 60% of cost, or $6.0M. Loan-to-value is now 84%.</p></aside>
+<p>The lender's cushion went from 30% of the collateral to 16%, with every payment on time. If the hardware loses value faster than the loan is repaid, the cushion thins.</p>
+<h2>The customer is part of the collateral</h2>
+<p>Lenders look past the chips to who is paying for them.</p>
+<ul><li>Rillor reports that Nscale's August 27, 2026 credit agreement sizes its loan at the lesser of 90% of GPU capital spending and the loan that keeps projected <strong>debt service coverage</strong> at 1.30x or more. That ratio is cash coming in divided by loan payments due.</li><li>Rillor also notes that Morningstar DBRS rated CoreWeave's $8.5 billion March 2026 GPU facility A (low), pointing out that the debt fully pays off by its maturity date, with no exposure to re-leasing risk.</li><li>American Compute says the advance rate moves with the credit behind the loan: who pays the operator, for how long, and how much equity sits below the lender.</li></ul>
+<p>My reading: a long contract with a strong customer is almost part of the collateral.</p>
+<h2>What I take from it</h2>
+<p>If you rent GPUs from a smaller provider, that provider's lender is probably reading your contract. Its length and your credit may matter to how the provider is financed. I haven't found a public source on how that shows up in a customer's price, so I'd treat it as a question to ask, not a fact.</p>
+<h2>Takeaway</h2>
+<p>A GPU loan is sized on what the hardware could be sold for, checked against the invoice, and backed by the customer who pays for it. Read an advance rate as a percentage of something, and always ask what that something is.</p>
+<h2>Quick answers</h2>
+<dl class="faq"><dt>What is an advance rate on a GPU loan?</dt><dd>The share of the equipment's cost or appraised value that a lender will lend. For example, a 70% advance rate on $10 million of GPU servers is a $7 million loan and $3 million of borrower equity.</dd><dt>What is orderly liquidation value?</dt><dd>What assets would bring in an orderly sale, valued by a party independent of the loan. The US bank regulator's asset-based lending handbook describes a sale over generally six to nine months, and is not written for GPUs.</dd><dt>How much do lenders usually advance against GPUs?</dt><dd>American Compute, a GPU appraisal firm, says most GPU loans advance 50% to 80% of cost. That is one firm's summary, not a fixed rule.</dd><dt>Why can loan-to-value rise even when the borrower pays on time?</dt><dd>Because the GPUs can lose value faster than the loan is repaid. In American Compute's hypothetical example, loan-to-value went from 70% to 84% after a year.</dd></dl>
+<p><em>This is education from public sources, not investment or legal advice. Numbers marked as examples or hypothetical are illustrative.</em></p>
+  </div>
+  <nav class="next" aria-label="More writing">
+    <p class="kicker">Read next</p>
+    <ol class="essays"><li><a href="/blog/gpu-book-life-vs-resale-value.html"><span class="t">Why a GPU&#x27;s book life and its resale value are different numbers</span><span class="m">Essay · December 9, 2026</span></a></li><li><a href="/blog/who-should-hedge-compute.html"><span class="t">Who should hedge compute, and how</span><span class="m">Essay · December 1, 2026</span></a></li></ol>
+    <a class="link" href="/blog/">All writing →</a>
+  </nav>
+</article>
+</main>
+<footer class="post-foot">
+  <div class="foot__row"><span>© 2026 Lakshmi Kavya Chunduri</span><span><a href="/feed.xml">RSS</a></span><span><a href="/">kavyachunduri.com</a></span></div>
+  <p class="foot__legal">Independent research and education. Not a trading venue, broker, or investment advice. Prices shown are examples, not market quotes.</p>
+</footer>
+<script data-goatcounter="https://kavyachunduri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

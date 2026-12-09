@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserved or on-demand GPUs: the one number to check first — Kavya</title>
+<meta name="description" content="A reserved GPU bills every hour, used or not. One division tells you how busy it has to be before reserving beats paying by the hour.">
+<link rel="canonical" href="https://kavyachunduri.com/blog/reserved-vs-on-demand-gpus.html">
+<meta name="theme-color" content="#05070A">
+<meta name="author" content="Lakshmi Kavya Chunduri">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reserved or on-demand GPUs: the one number to check first — Kavya">
+<meta property="og:description" content="A reserved GPU bills every hour, used or not. One division tells you how busy it has to be before reserving beats paying by the hour.">
+<meta property="og:url" content="https://kavyachunduri.com/blog/reserved-vs-on-demand-gpus.html">
+<meta property="og:site_name" content="Kavya — Lakshmi Kavya Chunduri">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kavyachunduri.com/og-reserved-vs-on-demand.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reserved or on-demand GPUs: the one number to check first — Kavya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reserved or on-demand GPUs: the one number to check first — Kavya">
+<meta name="twitter:description" content="A reserved GPU bills every hour, used or not. One division tells you how busy it has to be before reserving beats paying by the hour.">
+<meta name="twitter:image" content="https://kavyachunduri.com/og-reserved-vs-on-demand.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Kavya — Writing" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:author" content="Lakshmi Kavya Chunduri">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.nav nav a.on{color:var(--fg)}
+.post{max-width:720px;margin:0 auto;padding:120px var(--pad) 40px}
+.post header .kicker{margin-bottom:18px}
+.post h1{font-size:clamp(38px,5.4vw,62px);margin-bottom:22px}
+.post .dek{font:400 clamp(19px,1.7vw,22px)/1.45 var(--sans);color:var(--fg-2);letter-spacing:-.01em}
+.byline{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px var(--mono);color:var(--fg-3)}
+.byline b{color:var(--fg-2);font-weight:500}
+.prose{margin-top:34px}
+.prose p,.prose li{color:#D5DAE1;font-size:18px;line-height:1.72}
+.prose p{margin:0 0 22px}
+.prose h2{font-size:clamp(26px,3vw,34px);margin:48px 0 18px;letter-spacing:-.03em;line-height:1.1}
+.prose ul,.prose ol{margin:0 0 24px 22px}
+.prose li{margin-bottom:10px}
+.prose li::marker{color:var(--acc)}
+.prose a{color:var(--acc);text-decoration:underline;text-decoration-color:rgba(79,240,164,.4);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--acc)}
+.prose strong{color:var(--fg);font-weight:600}
+.exbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:14px;padding:22px 24px 6px;margin:8px 0 28px;font-family:var(--mono)}
+.exbox .ex{display:inline-block;margin-bottom:12px}
+.exbox p,.exbox li{font:400 15px/1.7 var(--mono);color:var(--fg-2)}
+.tbl{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);color:#D5DAE1;vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-family:var(--mono);color:var(--fg)}
+.exbox .tbl th,.exbox .tbl td{padding:10px 8px;font-size:12.5px}.exbox .tbl td:first-child{font-size:12.5px}
+.defbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:14px;padding:18px 22px 4px;margin:8px 0 28px}
+.defbox .ex{display:inline-block;margin-bottom:10px;color:var(--acc);border-color:rgba(79,240,164,.45)}
+.defbox p{font-size:17px;line-height:1.65;margin:0 0 14px}
+.faq{margin:0 0 24px}.faq dt{font:600 18px/1.4 var(--sans);color:var(--fg);margin-top:20px}.faq dd{margin:6px 0 0;color:#D5DAE1;font-size:17px;line-height:1.65}
+.next{margin-top:56px;border-top:1px solid var(--line)}
+.next .kicker{margin:26px 0 6px}
+.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;flex-direction:column;align-items:stretch;gap:8px;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
+.blog-foot{max-width:900px}
+.bloglist{max-width:900px;margin:0 auto;padding:120px var(--pad) 20px}
+.bloglist h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
+.bloglist .essays{margin-top:40px}
+.bloglist .essays .d{font:400 15px/1.5 var(--sans);color:var(--fg-2);max-width:62ch}
+@media (max-width:900px){.nav nav{gap:16px}.post,.bloglist{padding-top:96px}.prose p,.prose li{font-size:17px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Reserved or on-demand GPUs: the one number to check first", "description": "A reserved GPU bills every hour, used or not. One division tells you how busy it has to be before reserving beats paying by the hour.", "datePublished": "2026-12-09", "url": "https://kavyachunduri.com/blog/reserved-vs-on-demand-gpus.html", "mainEntityOfPage": "https://kavyachunduri.com/blog/reserved-vs-on-demand-gpus.html", "inLanguage": "en", "wordCount": 768, "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "alternateName": "Kavya", "url": "https://kavyachunduri.com/"}, "dateModified": "2026-12-09", "image": "https://kavyachunduri.com/og-reserved-vs-on-demand.png", "isAccessibleForFree": true, "publisher": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "url": "https://kavyachunduri.com/"}, "timeRequired": "PT4M"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is break-even utilization for reserved GPUs?", "acceptedAnswer": {"@type": "Answer", "text": "The reserved rate divided by the on-demand rate. It is the share of hours you must use the GPU before reserving costs less than paying on demand."}}, {"@type": "Question", "name": "Is reserved GPU capacity always cheaper than on-demand?", "acceptedAnswer": {"@type": "Answer", "text": "No. Below the break-even usage, on demand costs less. Some reservations also cost more per GPU-hour than on-demand, because they buy guaranteed capacity rather than a discount."}}, {"@type": "Question", "name": "How do I measure my GPU utilization?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the GPU-hours you used by the GPU-hours in the period, counting nights and weekends. Nodus suggests using at least a few weeks of billing or scheduler data."}}, {"@type": "Question", "name": "What does \"reserve the floor\" mean?", "acceptedAnswer": {"@type": "Answer", "text": "Commit only to the GPUs that are busy almost all the time, and run occasional peak work on demand."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Kavya, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+    <span>Kavya</span>
+  </a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/blog/" class="on">Writing</a><a href="/#contact" class="nav__cta">Contact</a></nav>
+</header>
+<main id="main">
+<article class="post">
+  <header>
+    <p class="kicker kicker--acc">Explainer · Utilization</p>
+    <h1>Reserved or on-demand GPUs: the one number to check first</h1>
+    <p class="dek">A reserved GPU bills every hour, used or not. One division tells you how busy it has to be before reserving beats paying by the hour.</p>
+    <div class="byline"><span>By <b>Lakshmi Kavya Chunduri</b></span><span>December 9, 2026</span><span>4 min read</span></div>
+  </header>
+  <div class="prose">
+<p>A reserved GPU costs the same whether you use it all day or not at all.</p>
+<p>I've been trying to work out when that's a good deal. It turns out one division answers most of it.</p>
+<aside class="defbox"><span class="ex">Definition</span><p><strong>Break-even utilization:</strong> The share of hours you must actually use a reserved GPU before the reservation costs less than paying on demand. It equals the reserved rate divided by the on-demand rate. (<a href="https://www.nodus-compute.ai/blog/reserved-vs-on-demand-gpus/" rel="noopener" target="_blank">Nodus</a>)</p></aside>
+<h2>Why the division works</h2>
+<p>A reservation bills every hour of the term. On-demand bills only the hours you run. So reserving wins only if you use more than the fraction of hours your discount allows.</p>
+<aside class="exbox"><span class="ex">Example</span><p><strong>Example (illustrative numbers, not a quote):</strong> a startup needs 10 GPUs. On demand is $4.00 per GPU-hour. A reservation is $3.00, so 25% off. A month has about 730 hours, so 10 GPUs is 7,300 GPU-hours. Break-even is $3.00 ÷ $4.00 = <strong>75%</strong>.</p>
+<div class="tbl"><table><thead><tr><th>Usage</th><th>On-demand bill</th><th>Reserved bill</th></tr></thead><tbody><tr><td>50%</td><td>$14,600</td><td>$21,900</td></tr><tr><td>75%</td><td>$21,900</td><td>$21,900</td></tr><tr><td>90%</td><td>$26,280</td><td>$21,900</td></tr></tbody></table></div></aside>
+<p>At 50% usage you pay $21,900 for what is really 3,650 hours of work, or $6.00 for every hour you used. The discount became a premium.</p>
+<h2>What real prices look like</h2>
+<p><a href="https://www.nodus-compute.ai/blog/reserved-vs-on-demand-gpus/" rel="noopener" target="_blank">Nodus</a>, itself a GPU provider, worked this on Amazon's published rates for an 8-GPU H100 machine, checked November 18, 2026:</p>
+<ul><li>On demand: $6.88 per GPU-hour.</li><li>One-year Savings Plan, no upfront: $4.33. Break-even: <strong>63.0%</strong>.</li><li>Three-year Savings Plan: $2.97. Break-even: <strong>43.2%</strong>.</li><li>One-year Compute Savings Plan: $5.42. Break-even: <strong>78.8%</strong>.</li></ul>
+<p>I rechecked the 63.0% myself: $34.6752 ÷ $55.04 for the whole machine. A $4.33 commitment used half the time works out to about $8.67 per hour of real work, more than the $6.88 on-demand rate it was meant to beat.</p>
+<p>A separate <a href="https://www.beri.net/article/reserved-vs-spot-gpu-commitment-break-even-utilisation-2026" rel="noopener" target="_blank">October 2026 comparison</a> found one-year H100 commitments break even at 65% to 80% usage, depending on the provider, and notes that missing the line costs more than clearing it saves, because the upside stops at 100% use.</p>
+<p>Reserved is also not always cheaper. Nodus points to Lambda listing 16-GPU H100 clusters at $6.16 per GPU-hour, against $4.59 on demand for an 8-GPU instance. There you are paying for guaranteed, co-located capacity, not a discount.</p>
+<h2>Reserve the floor, not the peak</h2>
+<p>Nodus's example: a team runs 8 H100s around the clock and adds 8 more for weekday business hours. Those extra 8 are busy 50 of 168 weekly hours, or 29.8%. Reserving all 16 on the one-year plan cost $607,510 a year, barely under $625,648 for everything on demand. Reserving only the always-busy 8 cost $447,252.</p>
+<p>The floor is what you reliably use. The peak is what you sometimes use.</p>
+<h2>Questions I'd ask before signing</h2>
+<ul><li><strong>Can I cancel or switch to a newer chip?</strong> The October 2026 comparison above reports that AWS documents Capacity Block cancellations as not allowed, and that Azure caps cancelled reservations at $50,000 in a rolling 12 months.</li><li><strong>Is this a discount or guaranteed capacity?</strong> They are different products, as the cluster example shows.</li><li><strong>What was my real usage over the last few months?</strong> That comparison suggests committing only the GPUs that stayed busy in every hour of the last 90 days.</li></ul>
+<h2>One more thing it doesn't fix</h2>
+<p>In my <a href="/blog/what-a-compute-swap-is.html">compute swap essay</a>, I wrote about fixing the price of an hour. A swap doesn't fix how many hours you use. Utilization is a different risk, and the first step is to measure it: GPU-hours used divided by GPU-hours in the period, nights and weekends included.</p>
+<h2>Takeaway</h2>
+<p>Before you commit to a reserved GPU, divide the reserved rate by the on-demand rate and compare the answer with the usage you've measured. Reserve the floor, rent the rest.</p>
+<h2>Quick answers</h2>
+<dl class="faq"><dt>What is break-even utilization for reserved GPUs?</dt><dd>The reserved rate divided by the on-demand rate. It is the share of hours you must use the GPU before reserving costs less than paying on demand.</dd><dt>Is reserved GPU capacity always cheaper than on-demand?</dt><dd>No. Below the break-even usage, on demand costs less. Some reservations also cost more per GPU-hour than on-demand, because they buy guaranteed capacity rather than a discount.</dd><dt>How do I measure my GPU utilization?</dt><dd>Divide the GPU-hours you used by the GPU-hours in the period, counting nights and weekends. Nodus suggests using at least a few weeks of billing or scheduler data.</dd><dt>What does "reserve the floor" mean?</dt><dd>Commit only to the GPUs that are busy almost all the time, and run occasional peak work on demand.</dd></dl>
+<p><em>This is education from public sources, not purchasing or financial advice. Example numbers are illustrative.</em></p>
+  </div>
+  <nav class="next" aria-label="More writing">
+    <p class="kicker">Read next</p>
+    <ol class="essays"><li><a href="/blog/what-a-compute-swap-is.html"><span class="t">What a compute swap is (and why a startup would want one)</span><span class="m">Essay · December 8, 2026</span></a></li><li><a href="/blog/how-lenders-value-gpus-as-collateral.html"><span class="t">How lenders decide how much to lend against a GPU</span><span class="m">Essay · December 9, 2026</span></a></li></ol>
+    <a class="link" href="/blog/">All writing →</a>
+  </nav>
+</article>
+</main>
+<footer class="post-foot">
+  <div class="foot__row"><span>© 2026 Lakshmi Kavya Chunduri</span><span><a href="/feed.xml">RSS</a></span><span><a href="/">kavyachunduri.com</a></span></div>
+  <p class="foot__legal">Independent research and education. Not a trading venue, broker, or investment advice. Prices shown are examples, not market quotes.</p>
+</footer>
+<script data-goatcounter="https://kavyachunduri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
