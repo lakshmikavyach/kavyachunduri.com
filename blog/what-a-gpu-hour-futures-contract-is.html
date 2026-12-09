@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What a GPU-hour futures contract actually is — Kavya</title>
-<meta name="description" content="Nobody gets a server. You get paid on a number. Here&#x27;s the CME H100 contract in plain English, straight from the filing.">
+<meta name="description" content="A GPU-hour future locks in a price today for GPU-hours in a future month, paid in cash. A plain-language intro to what it is and why people care.">
 <link rel="canonical" href="https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html">
 <meta name="theme-color" content="#05070A">
 <meta name="author" content="Lakshmi Kavya Chunduri">
 <meta property="og:type" content="article">
 <meta property="og:title" content="What a GPU-hour futures contract actually is — Kavya">
-<meta property="og:description" content="Nobody gets a server. You get paid on a number. Here&#x27;s the CME H100 contract in plain English, straight from the filing.">
+<meta property="og:description" content="A GPU-hour future locks in a price today for GPU-hours in a future month, paid in cash. A plain-language intro to what it is and why people care.">
 <meta property="og:url" content="https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html">
 <meta property="og:site_name" content="Kavya — Lakshmi Kavya Chunduri">
 <meta property="og:locale" content="en_US">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="What a GPU-hour futures contract actually is — Kavya">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What a GPU-hour futures contract actually is — Kavya">
-<meta name="twitter:description" content="Nobody gets a server. You get paid on a number. Here&#x27;s the CME H100 contract in plain English, straight from the filing.">
+<meta name="twitter:description" content="A GPU-hour future locks in a price today for GPU-hours in a future month, paid in cash. A plain-language intro to what it is and why people care.">
 <meta name="twitter:image" content="https://kavyachunduri.com/og-default.png">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="alternate" type="application/rss+xml" title="Kavya — Writing" href="/feed.xml">
@@ -67,7 +67,7 @@
 .bloglist .essays .d{font:400 15px/1.5 var(--sans);color:var(--fg-2);max-width:62ch}
 @media (max-width:900px){.nav nav{gap:16px}.post,.bloglist{padding-top:96px}.prose p,.prose li{font-size:17px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What a GPU-hour futures contract actually is", "description": "Nobody gets a server. You get paid on a number. Here's the CME H100 contract in plain English, straight from the filing.", "datePublished": "2026-12-01", "url": "https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html", "mainEntityOfPage": "https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html", "inLanguage": "en", "wordCount": 795, "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "alternateName": "Kavya", "url": "https://kavyachunduri.com/"}, "dateModified": "2026-12-08", "image": "https://kavyachunduri.com/og-default.png", "isAccessibleForFree": true, "publisher": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "url": "https://kavyachunduri.com/"}, "timeRequired": "PT4M"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What a GPU-hour futures contract actually is", "description": "A GPU-hour future locks in a price today for GPU-hours in a future month, paid in cash. A plain-language intro to what it is and why people care.", "datePublished": "2026-12-01", "url": "https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html", "mainEntityOfPage": "https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html", "inLanguage": "en", "wordCount": 326, "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "alternateName": "Kavya", "url": "https://kavyachunduri.com/"}, "dateModified": "2026-12-09", "image": "https://kavyachunduri.com/og-default.png", "isAccessibleForFree": true, "publisher": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "url": "https://kavyachunduri.com/"}, "timeRequired": "PT2M"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -81,34 +81,25 @@
 <main id="main">
 <article class="post">
   <header>
-    <p class="kicker kicker--acc">Explainer · CME GPU1</p>
+    <p class="kicker kicker--acc">Explainer · Compute futures</p>
     <h1>What a GPU-hour futures contract actually is</h1>
-    <p class="dek">Nobody gets a server. You get paid on a number. Here&#x27;s the CME H100 contract in plain English, straight from the filing.</p>
-    <div class="byline"><span>By <b>Lakshmi Kavya Chunduri</b></span><span>December 1, 2026</span><span>3 min read</span></div>
+    <p class="dek">A GPU-hour future locks in a price today for GPU-hours in a future month, paid in cash. A plain-language intro to what it is and why people care.</p>
+    <div class="byline"><span>By <b>Lakshmi Kavya Chunduri</b></span><span>December 1, 2026</span><span>2 min read</span></div>
   </header>
   <div class="prose">
-<p>A GPU future is not a GPU. Nobody receives a server, a login or a single hour of compute. It's a contract on a number, a published rental price, and it settles in cash.</p>
-<p>That one idea clears up most of the confusion I see online. Here's what CME's proposed H100 contract, code <strong>GPU1</strong>, actually says, with every term taken from the exchange's own documents.</p>
-<h2>The contract in one sentence</h2>
-<p>GPU1 pays the difference between the price you traded at and the average H100 rental price for a month, multiplied by 730 GPU-hours.</p>
-<h2>The specs, in plain English</h2>
-<div class="tbl"><table><thead><tr><th>Term</th><th>What it says</th><th>What it means</th></tr></thead><tbody><tr><td>Code</td><td>GPU1 (H100); GPU2 is the B200 version</td><td>The ticker you'd see on screen</td></tr><tr><td>Size</td><td>730 GPU-hours</td><td>One GPU running for an average month (8,760 hours a year ÷ 12)</td></tr><tr><td>Price</td><td>US dollars and cents per GPU-hour</td><td>Quoted like a rental rate, e.g. "$3.05"</td></tr><tr><td>Tick</td><td>$0.01 = $7.30 per contract</td><td>A $1.00 move = $730 per contract</td></tr><tr><td>Months</td><td>36 consecutive monthly contracts</td><td>You can lock in prices up to three years out</td></tr><tr><td>Settlement</td><td>Financial (cash)</td><td>No hardware moves, ever</td></tr><tr><td>Last trade</td><td>Last business day of the month</td><td>Then the final price is calculated</td></tr><tr><td>Block trades</td><td>Minimum 5 contracts</td><td>Large private deals can be reported to the exchange</td></tr></tbody></table></div>
-<p>Sources: <a href="https://www.cmegroup.com/markets/energy/power/compute-futures.html" rel="noopener" target="_blank">CME Compute futures page</a> and <a href="https://www.cmegroup.com/content/dam/cmegroup/notices/ser/2026/09/ser-9785r.pdf" rel="noopener" target="_blank">CME SER #9785R, Sep 25, 2026</a>.</p>
-<h2>Read the settlement line twice</h2>
-<p>The most important sentence is in NYMEX rulebook chapter 1045, filed with the CFTC. The final price is <a href="https://www.cmegroup.com/market-regulation/rule-filings/2026/8/26-370.pdf" rel="noopener" target="_blank">the arithmetic average of the Silicon Data H100 Rental Index (SD-H100) on-demand settlement prices for each Business Day during the contract month</a>. Three things are hiding in there:</p>
-<ul><li><strong>It's an average.</strong> One spike on the last day barely moves the payout. That protects against someone trying to push the price at expiry.</li><li><strong>It's business days.</strong> Weekend rental prices don't enter the average, even though GPUs rent out seven days a week.</li><li><strong>It's a specific reading.</strong> The filing points to a US, on-demand configuration of the index. An <a href="https://pearlixa.com/insights/compute-futures-wait-for-january" rel="noopener" target="_blank">independent review</a> points out that this exact series isn't on Silicon Data's public page, which shows a headline neo-cloud reading. So the number in the news may not be the exact number that settles the contract.</li></ul>
-<h2>How it compares to the ICE version</h2>
-<p>ICE and Ornn have announced a rival H100 contract, <strong>HPR</strong>. Per <a href="https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_Exchange_Notice_ORNN_Compute_4Q2026_20260929.pdf" rel="noopener" target="_blank">ICE's September 29 notice</a>:</p>
-<ul><li>Size is <strong>the number of hours in the month</strong> (744 in a 31-day month), not a fixed 730.</li><li>Prices move in <strong>$0.001</strong> steps, ten times finer than CME's.</li><li>Up to <strong>24 months</strong> are proposed, versus CME's 36.</li><li>It settles on the average of daily prices built from <strong>Ornn's hourly index</strong>, which Ornn describes as built from executed trades.</li></ul>
-<p>Two exchanges, two indexes, two contract sizes. Anyone trading both will need to keep them carefully apart.</p>
-<h2>Where it stands today</h2>
-<p>GPU1 is <strong>not trading yet</strong>. NYMEX submitted it for CFTC approval on August 11. The CFTC extended the review for "novel or complex issues", and on November 4 NYMEX agreed to <a href="https://www.cftc.gov/filings/documents/2026/orgdcmnymexvolexten261105.pdf" rel="noopener" target="_blank">a further extension to January 8, 2027</a>. The CFTC also ran a <a href="https://www.federalregister.gov/documents/2026/08/21/2026-17163/request-for-comment-on-the-listing-of-compute-derivatives-contracts" rel="noopener" target="_blank">public request for comment</a> on compute derivatives. It asked, among other things, whether a provider could move an index by changing its posted rates. ICE has set no listing date.</p>
-<p>Meanwhile the underlying price kept moving. Silicon Data's neo-cloud H100 reading went from <a href="https://www.silicondata.com/products/silicon-index/h100" rel="noopener" target="_blank">$2.92 on October 31 to $3.08 on November 29</a>. And on November 26, Polymarket launched an <a href="https://docs.polymarket.com/perps/learn-about-trading/markets/compute" rel="noopener" target="_blank">H100 perpetual contract</a> priced off Ornn's index. People want to trade this exposure now, with or without the CME contract.</p>
-<h2>A worked example</h2>
-<aside class="exbox"><span class="ex">Example</span><p><strong>Example (illustrative numbers, not a market quote):</strong> You buy 1 GPU1 contract for next June at $3.00. June's business-day index prices average $3.25. You receive (3.25 − 3.00) × 730 = <strong>$182.50</strong>. If they average $2.80 instead, you pay (3.00 − 2.80) × 730 = <strong>$146</strong>. Along the way, gains and losses move daily as margin.</p></aside>
-<p>If you also rent one H100 for that month, the futures payout roughly offsets the change in your rental bill. "Roughly", because your provider's price isn't the index. That gap is called basis, and it's the subject of my next essay.</p>
-<h2>Takeaway</h2>
-<p>A GPU-hour future is a cash bet on a published average, not a reservation for hardware. Before you trade one, or build a product on top of one, know three things: which index, which days, and which configuration. The contract is only as clear as that one settlement sentence.</p>
+<p>A GPU-hour futures contract is an agreement to lock in a price today for GPU-hours in a future month. The twist is that nobody hands over a server, and nobody gets a login. It is a financial contract. When the month arrives, the two sides pay each other the difference, in cash, between the price they agreed and a published GPU rental price for that month.</p>
+<p>This is the same basic idea behind futures on oil, wheat or electricity. The contract is about the price, not about moving the thing itself.</p>
+<h2>Why people care</h2>
+<p>GPU rental prices move, and for anyone whose budget or revenue depends on them, that movement is a real risk.</p>
+<ul>
+<li><strong>AI startups</strong> plan training runs months ahead. A jump in rental prices can blow up a budget they thought was fixed.</li>
+<li><strong>Data centers and GPU clouds</strong> spend heavily on hardware today and earn it back from rentals over time. If rental prices fall, that payback takes longer.</li>
+<li><strong>Lenders and investors</strong> who finance GPU purchases care about what those chips will earn in the future.</li>
+</ul>
+<p>A futures contract gives each of them a way to lock in a price ahead of time, so a move in the market hurts less. It doesn't remove every risk. The published price a contract follows may not match the exact rate a company pays its own provider. That gap has a name, basis, and it matters a lot in practice.</p>
+<h2>What I'm learning</h2>
+<p>I'm still learning how these markets come together, and I find the questions behind them fascinating. How should GPU-hours be defined as something people can trade? How should the price that decides the payout be chosen? And how do the pieces fit so that both sides can trust the result? There is a lot to figure out, and I'm enjoying working through it one piece at a time.</p>
+<p><strong>I'm writing a longer research paper on how GPU-hour futures markets are designed; it's coming soon.</strong></p>
   </div>
   <nav class="next" aria-label="More writing">
     <p class="kicker">Read next</p>
