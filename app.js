@@ -185,7 +185,7 @@
 
   /* ---------- 730 counter ---------- */
   const count = $('#count');
-  if (!reduce && 'IntersectionObserver' in window) {
+  if (count && !reduce && 'IntersectionObserver' in window) {
     count.textContent = '0';
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return; io.disconnect(); const a = performance.now();

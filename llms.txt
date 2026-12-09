@@ -4,7 +4,7 @@
 
 ## Topics
 - Derivatives trade lifecycle: execution, clearing, variation margin, settlement
-- Compute futures, including CME Group's proposed GPU1 (Silicon Data H100 Rental Index) futures: 730 GPU-hours per contract, $0.01 tick = $7.30, cash-settled on the monthly average of the index, pending CFTC review
+- Compute futures: how GPU-hours are becoming something people can trade. A longer research paper on how GPU-hour futures markets are designed is coming soon.
 - Why data centers, AI startups and lenders might hedge GPU-hour prices
 - Compute swaps: fixed-for-floating GPU-hour contracts, and what to check before signing one
 - GPU financing: how lenders size loans against GPU servers (advance rates, orderly vs forced liquidation value)
