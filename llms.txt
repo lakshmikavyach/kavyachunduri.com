@@ -6,6 +6,7 @@
 - Derivatives trade lifecycle: execution, clearing, variation margin, settlement
 - Compute futures, including CME Group's proposed GPU1 (Silicon Data H100 Rental Index) futures: 730 GPU-hours per contract, $0.01 tick = $7.30, cash-settled on the monthly average of the index, pending CFTC review
 - Why data centers, AI startups and lenders might hedge GPU-hour prices
+- Compute swaps: fixed-for-floating GPU-hour contracts, and what to check before signing one
 
 ## Pages
 - [Home](https://kavyachunduri.com/): overview, example trade lifecycle, example forward curve, writing, contact
@@ -13,6 +14,8 @@
 - [Why derivatives break after the trade](https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html) (Dec 1, 2026)
 - [What a GPU-hour futures contract actually is](https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html) (Dec 1, 2026)
 - [Who should hedge compute, and how](https://kavyachunduri.com/blog/who-should-hedge-compute.html) (Dec 1, 2026)
+- [What a compute swap is (and why a startup would want one)](https://kavyachunduri.com/blog/what-a-compute-swap-is.html) (Dec 8, 2026)
+- [RSS feed](https://kavyachunduri.com/feed.xml)
 
 ## Notes
 - All prices on the site are examples, not market quotes.

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Kavya — Writing</title>
+    <link>https://kavyachunduri.com/blog/</link>
+    <atom:link href="https://kavyachunduri.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Plain-language essays by Lakshmi Kavya Chunduri on the derivatives trade lifecycle and compute (GPU) markets. Independent research and education.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <item>
+      <title>What a compute swap is (and why a startup would want one)</title>
+      <link>https://kavyachunduri.com/blog/what-a-compute-swap-is.html</link>
+      <guid isPermaLink="true">https://kavyachunduri.com/blog/what-a-compute-swap-is.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 -0500</pubDate>
+      <description>A swap lets you trade a floating GPU-hour price for a fixed one, with no exchange needed. How it works, how it differs from a future, and what to check before you sign.</description>
+    </item>
+    <item>
+      <title>Who should hedge compute, and how</title>
+      <link>https://kavyachunduri.com/blog/who-should-hedge-compute.html</link>
+      <guid isPermaLink="true">https://kavyachunduri.com/blog/who-should-hedge-compute.html</guid>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 -0500</pubDate>
+      <description>Startups, GPU clouds and lenders all carry compute price risk, in opposite directions. A simple guide to hedging it, and the gap most people miss.</description>
+    </item>
+    <item>
+      <title>What a GPU-hour futures contract actually is</title>
+      <link>https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html</link>
+      <guid isPermaLink="true">https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html</guid>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 -0500</pubDate>
+      <description>Nobody gets a server. You get paid on a number. Here&#x27;s the CME H100 contract in plain English, straight from the filing.</description>
+    </item>
+    <item>
+      <title>Why derivatives break after the trade</title>
+      <link>https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html</link>
+      <guid isPermaLink="true">https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html</guid>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 -0500</pubDate>
+      <description>The price gets the headlines. The weeks after the trade decide whether anyone gets paid. Compute futures are about to learn this.</description>
+    </item>
+  </channel>
+</rss>
