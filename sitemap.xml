@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kavyachunduri.com/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>
-  <url><loc>https://kavyachunduri.com/blog/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kavyachunduri.com/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://kavyachunduri.com/blog/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://kavyachunduri.com/blog/who-should-hedge-compute.html</loc><lastmod>2026-12-09</lastmod></url>
@@ -9,6 +9,7 @@
   <url><loc>https://kavyachunduri.com/blog/how-lenders-value-gpus-as-collateral.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://kavyachunduri.com/blog/gpu-book-life-vs-resale-value.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://kavyachunduri.com/blog/reserved-vs-on-demand-gpus.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://kavyachunduri.com/feed.xml</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://kavyachunduri.com/llms.txt</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kavyachunduri.com/blog/take-or-pay-gpu-contracts.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://kavyachunduri.com/feed.xml</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://kavyachunduri.com/llms.txt</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>

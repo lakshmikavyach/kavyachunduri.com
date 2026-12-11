@@ -6,7 +6,14 @@
     <atom:link href="https://kavyachunduri.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Plain-language essays by Lakshmi Kavya Chunduri on the derivatives trade lifecycle and compute (GPU) markets. Independent research and education.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 12:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <item>
+      <title>Take-or-pay: what you really promise when you reserve GPUs</title>
+      <link>https://kavyachunduri.com/blog/take-or-pay-gpu-contracts.html</link>
+      <guid isPermaLink="true">https://kavyachunduri.com/blog/take-or-pay-gpu-contracts.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 -0500</pubDate>
+      <description>A multi-year GPU reservation is usually a promise to pay for every hour, used or not. Where that rule comes from, why providers need it, and what to check before you sign.</description>
+    </item>
     <item>
       <title>Reserved or on-demand GPUs: the one number to check first</title>
       <link>https://kavyachunduri.com/blog/reserved-vs-on-demand-gpus.html</link>
