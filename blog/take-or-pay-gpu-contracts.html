@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take-or-pay: what you really promise when you reserve GPUs — Kavya</title>
+<meta name="description" content="A multi-year GPU reservation is usually a promise to pay for every hour, used or not. Where that rule comes from, why providers need it, and what to check before you sign.">
+<link rel="canonical" href="https://kavyachunduri.com/blog/take-or-pay-gpu-contracts.html">
+<meta name="theme-color" content="#05070A">
+<meta name="author" content="Lakshmi Kavya Chunduri">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Take-or-pay: what you really promise when you reserve GPUs — Kavya">
+<meta property="og:description" content="A multi-year GPU reservation is usually a promise to pay for every hour, used or not. Where that rule comes from, why providers need it, and what to check before you sign.">
+<meta property="og:url" content="https://kavyachunduri.com/blog/take-or-pay-gpu-contracts.html">
+<meta property="og:site_name" content="Kavya — Lakshmi Kavya Chunduri">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kavyachunduri.com/og-take-or-pay.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Take-or-pay: what you really promise when you reserve GPUs — Kavya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Take-or-pay: what you really promise when you reserve GPUs — Kavya">
+<meta name="twitter:description" content="A multi-year GPU reservation is usually a promise to pay for every hour, used or not. Where that rule comes from, why providers need it, and what to check before you sign.">
+<meta name="twitter:image" content="https://kavyachunduri.com/og-take-or-pay.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Kavya — Writing" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:author" content="Lakshmi Kavya Chunduri">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.nav nav a.on{color:var(--fg)}
+.post{max-width:720px;margin:0 auto;padding:120px var(--pad) 40px}
+.post header .kicker{margin-bottom:18px}
+.post h1{font-size:clamp(38px,5.4vw,62px);margin-bottom:22px}
+.post .dek{font:400 clamp(19px,1.7vw,22px)/1.45 var(--sans);color:var(--fg-2);letter-spacing:-.01em}
+.byline{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px var(--mono);color:var(--fg-3)}
+.byline b{color:var(--fg-2);font-weight:500}
+.prose{margin-top:34px}
+.prose p,.prose li{color:#D5DAE1;font-size:18px;line-height:1.72}
+.prose p{margin:0 0 22px}
+.prose h2{font-size:clamp(26px,3vw,34px);margin:48px 0 18px;letter-spacing:-.03em;line-height:1.1}
+.prose ul,.prose ol{margin:0 0 24px 22px}
+.prose li{margin-bottom:10px}
+.prose li::marker{color:var(--acc)}
+.prose a{color:var(--acc);text-decoration:underline;text-decoration-color:rgba(79,240,164,.4);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--acc)}
+.prose strong{color:var(--fg);font-weight:600}
+.exbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:14px;padding:22px 24px 6px;margin:8px 0 28px;font-family:var(--mono)}
+.exbox .ex{display:inline-block;margin-bottom:12px}
+.exbox p,.exbox li{font:400 15px/1.7 var(--mono);color:var(--fg-2)}
+.tbl{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);color:#D5DAE1;vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-family:var(--mono);color:var(--fg)}
+.exbox .tbl th,.exbox .tbl td{padding:10px 8px;font-size:12.5px}.exbox .tbl td:first-child{font-size:12.5px}
+.defbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:14px;padding:18px 22px 4px;margin:8px 0 28px}
+.defbox .ex{display:inline-block;margin-bottom:10px;color:var(--acc);border-color:rgba(79,240,164,.45)}
+.defbox p{font-size:17px;line-height:1.65;margin:0 0 14px}
+.faq{margin:0 0 24px}.faq dt{font:600 18px/1.4 var(--sans);color:var(--fg);margin-top:20px}.faq dd{margin:6px 0 0;color:#D5DAE1;font-size:17px;line-height:1.65}
+.next{margin-top:56px;border-top:1px solid var(--line)}
+.next .kicker{margin:26px 0 6px}
+.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;flex-direction:column;align-items:stretch;gap:8px;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
+.blog-foot{max-width:900px}
+.bloglist{max-width:900px;margin:0 auto;padding:120px var(--pad) 20px}
+.bloglist h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
+.bloglist .essays{margin-top:40px}
+.bloglist .essays .d{font:400 15px/1.5 var(--sans);color:var(--fg-2);max-width:62ch}
+@media (max-width:900px){.nav nav{gap:16px}.post,.bloglist{padding-top:96px}.prose p,.prose li{font-size:17px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Take-or-pay: what you really promise when you reserve GPUs", "description": "A multi-year GPU reservation is usually a promise to pay for every hour, used or not. Where that rule comes from, why providers need it, and what to check before you sign.", "datePublished": "2026-12-11", "url": "https://kavyachunduri.com/blog/take-or-pay-gpu-contracts.html", "mainEntityOfPage": "https://kavyachunduri.com/blog/take-or-pay-gpu-contracts.html", "inLanguage": "en", "wordCount": 814, "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "alternateName": "Kavya", "url": "https://kavyachunduri.com/"}, "dateModified": "2026-12-11", "image": "https://kavyachunduri.com/og-take-or-pay.png", "isAccessibleForFree": true, "publisher": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "url": "https://kavyachunduri.com/"}, "timeRequired": "PT4M"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a take-or-pay GPU contract?", "acceptedAnswer": {"@type": "Answer", "text": "A reservation where you commit to a set amount of GPU capacity for a set term and owe for all of it, whether you use it or not. The structure comes from energy contracts, especially gas sales."}}, {"@type": "Question", "name": "Why do GPU clouds insist on take-or-pay terms?", "acceptedAnswer": {"@type": "Answer", "text": "Because their lenders rely on it. Public filings summarized by Rillor show GPU clouds borrowing against take-or-pay customer contracts, with the customer's credit affecting the interest rate."}}, {"@type": "Question", "name": "Do I get money back if reserved GPUs are down?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not in cash. As of December 3, 2026, CoreWeave capped downtime credits at 50% of a month's bill and Nebius at 30%, both paid only against future bills. Lambda and Together AI published no uptime SLA."}}, {"@type": "Question", "name": "What should a startup negotiate first in a GPU reservation?", "acceptedAnswer": {"@type": "Answer", "text": "A delivery date with a remedy, billing that starts at your own acceptance test, and the right to leave with your prepayment if delivery slips past a grace period."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Kavya, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+    <span>Kavya</span>
+  </a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/blog/" class="on">Writing</a><a href="/#contact" class="nav__cta">Contact</a></nav>
+</header>
+<main id="main">
+<article class="post">
+  <header>
+    <p class="kicker kicker--acc">Explainer · Contracts</p>
+    <h1>Take-or-pay: what you really promise when you reserve GPUs</h1>
+    <p class="dek">A multi-year GPU reservation is usually a promise to pay for every hour, used or not. Where that rule comes from, why providers need it, and what to check before you sign.</p>
+    <div class="byline"><span>By <b>Lakshmi Kavya Chunduri</b></span><span>December 11, 2026</span><span>4 min read</span></div>
+  </header>
+  <div class="prose">
+<p>When you reserve GPUs for a year or more, you usually aren't buying hours. You're promising to pay for them, whether you use them or not.</p>
+<p>I've been trying to understand where that rule comes from and who it really protects. The trail starts in natural gas and ends with your contract sitting in someone else's loan file.</p>
+<aside class="defbox"><span class="ex">Definition</span><p><strong>Take-or-pay:</strong> A contract where the buyer commits to a set amount over a set term and pays for it whether it takes delivery or not. It is common in energy, especially gas sales. (<a href="https://en.wikipedia.org/wiki/Take-or-pay_contract" rel="noopener" target="_blank">Wikipedia</a>)</p></aside>
+<h2>An old idea from gas</h2>
+<p>A gas field or pipeline costs a fortune before the first unit flows. The seller wants to know someone will pay for years. So buyers agreed: take the gas, or pay for it anyway.</p>
+<p><a href="https://en.wikipedia.org/wiki/Take-or-pay_contract" rel="noopener" target="_blank">Wikipedia's summary</a> quotes the High Court of England and Wales calling these clauses "a familiar provision in commercial contracts," and a source of dispute "for more than 100 years." In US gas cases, courts have often treated the payment as another way to perform the contract, not as a penalty.</p>
+<p>A GPU cluster has the same shape: a huge bill up front, then years of earning it back.</p>
+<h2>How it shows up in GPU contracts</h2>
+<p>CoreWeave's annual report, as <a href="https://www.beri.net/article/gpu-capacity-contract-terms-sla-credits-take-or-pay-delivery-risk" rel="noopener" target="_blank">quoted by Rajesh Beri</a>, says customers "purchase a specified amount of capacity on a take-or-pay basis over the contract term."</p>
+<p><a href="https://rillor.com/insights/neocloud-economics-contract-first" rel="noopener" target="_blank">Rillor's October 2026 review of filings</a> shows how central this is. Committed contracts produced over 98% of CoreWeave's 2025 revenue, with a weighted-average length of about five years. Nscale typically orders hardware only after a committed contract is signed.</p>
+<p>Customers often pay part of it up front, too. <a href="https://rillor.com/insights/neocloud-economics-contract-first" rel="noopener" target="_blank">Rillor reports</a> weighted-average prepayments of 15% to 25% of contract value at CoreWeave at the end of 2025, and 23% at Nscale as of August 31, 2026.</p>
+<h2>Your contract is someone else's collateral</h2>
+<p>This is the part that changed how I read these contracts.</p>
+<p><a href="https://rillor.com/insights/neocloud-economics-contract-first" rel="noopener" target="_blank">Rillor</a> quotes CoreWeave saying it finances its build-out mainly through asset-level debt supported by take-or-pay customer contracts. And the customer's credit moves the interest rate. In 2026, one CoreWeave facility backed by a single customer contract priced at SOFR + 2.25%. Another, backed by two non-investment-grade customers, priced at SOFR + 4.50%.</p>
+<p>So the rigid terms aren't stubbornness. The provider's lender needs your payments to stay fixed. <a href="https://www.beri.net/article/gpu-capacity-contract-terms-sla-credits-take-or-pay-delivery-risk" rel="noopener" target="_blank">Beri</a> makes the same point from the buyer's side. I wrote about the lender's view in <a href="/blog/how-lenders-value-gpus-as-collateral.html">how lenders value GPUs as collateral</a>.</p>
+<h2>What you get in return</h2>
+<p>Two things: capacity that's yours, and a price that doesn't move during the term.</p>
+<p>That price lock can matter. <a href="https://rillor.com/insights/neocloud-economics-contract-first" rel="noopener" target="_blank">Rillor</a> notes that Nebius raised its HGX H100 on-demand list price from $3.85 to $4.50 per GPU-hour from October 1, 2026.</p>
+<p>The cost is that you now carry the risk of idle hours. In gas terms, that's volume risk. My <a href="/blog/reserved-vs-on-demand-gpus.html">reserved vs on-demand essay</a> has the one division that tells you how busy you need to be.</p>
+<h2>Where the standard terms are thin</h2>
+<p><a href="https://www.beri.net/article/gpu-capacity-contract-terms-sla-credits-take-or-pay-delivery-risk" rel="noopener" target="_blank">Beri compared</a> the published terms of five providers on December 3, 2026. What stood out to me:</p>
+<ul><li><strong>Downtime:</strong> the biggest credit for a bad month is 50% of that month's bill at CoreWeave and 30% at Nebius, paid only as credit on future bills. Lambda and Together AI publish no uptime SLA.</li><li><strong>Late delivery:</strong> none of the five publishes a remedy. Big buyers negotiate one. Microsoft's contract with Nebius includes late-delivery penalties and a right to terminate after a grace period.</li><li><strong>Leaving early:</strong> Lambda's terms say "Payment obligations are non-cancelable and Fees paid are non-refundable." AWS says "Capacity Block cancellations aren't allowed."</li><li><strong>Upgrading:</strong> no published terms give you a right to move to newer chips.</li></ul>
+<p>Here's what struck me. Under many standard GPU terms, the buyer's promise to pay is firm, while the seller's promises on delivery, uptime and exit are light. Large buyers negotiate that balance back. Beri's advice, if a provider won't, is to buy in 90-day blocks and pay the higher rate.</p>
+<h2>Questions I'd ask before signing</h2>
+<ul><li><strong>When does billing start?</strong> At delivery, or when my own acceptance test passes?</li><li><strong>What if the cluster is late?</strong> Is there a daily penalty, and can I walk away with my prepayment after a grace period?</li><li><strong>What does downtime pay back?</strong> Is the credit capped, and is it cash or only future credit?</li><li><strong>What happens if the provider is sold or fails?</strong> Beri lists change-of-control exit rights among the clauses to ask for.</li><li><strong>How much do I use every hour?</strong> Commit only the GPUs that are always busy.</li></ul>
+<h2>Takeaway</h2>
+<p>Take-or-pay moves the risk of unused capacity from the seller to you, in exchange for a fixed price and guaranteed access. That's a fair trade only when the seller's promises on delivery, uptime and exit are as firm as yours. Read the order form for that balance before you negotiate the rate.</p>
+<h2>Quick answers</h2>
+<dl class="faq"><dt>What is a take-or-pay GPU contract?</dt><dd>A reservation where you commit to a set amount of GPU capacity for a set term and owe for all of it, whether you use it or not. The structure comes from energy contracts, especially gas sales.</dd><dt>Why do GPU clouds insist on take-or-pay terms?</dt><dd>Because their lenders rely on it. Public filings summarized by Rillor show GPU clouds borrowing against take-or-pay customer contracts, with the customer's credit affecting the interest rate.</dd><dt>Do I get money back if reserved GPUs are down?</dt><dd>Usually not in cash. As of December 3, 2026, CoreWeave capped downtime credits at 50% of a month's bill and Nebius at 30%, both paid only against future bills. Lambda and Together AI published no uptime SLA.</dd><dt>What should a startup negotiate first in a GPU reservation?</dt><dd>A delivery date with a remedy, billing that starts at your own acceptance test, and the right to leave with your prepayment if delivery slips past a grace period.</dd></dl>
+<p><em>This is education from public sources, not legal, purchasing or financial advice. Contract terms change; check the current version before relying on any of it.</em></p>
+  </div>
+  <nav class="next" aria-label="More writing">
+    <p class="kicker">Read next</p>
+    <ol class="essays"><li><a href="/blog/reserved-vs-on-demand-gpus.html"><span class="t">Reserved or on-demand GPUs: the one number to check first</span><span class="m">Essay · December 9, 2026</span></a></li><li><a href="/blog/how-lenders-value-gpus-as-collateral.html"><span class="t">How lenders decide how much to lend against a GPU</span><span class="m">Essay · December 9, 2026</span></a></li></ol>
+    <a class="link" href="/blog/">All writing →</a>
+  </nav>
+</article>
+</main>
+<footer class="post-foot">
+  <div class="foot__row"><span>© 2026 Lakshmi Kavya Chunduri</span><span><a href="/feed.xml">RSS</a></span><span><a href="/">kavyachunduri.com</a></span></div>
+  <p class="foot__legal">Independent research and education. Not a trading venue, broker, or investment advice. Prices shown are examples, not market quotes.</p>
+</footer>
+<script data-goatcounter="https://kavyachunduri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
