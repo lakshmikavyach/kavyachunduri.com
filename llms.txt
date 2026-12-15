@@ -11,10 +11,11 @@
 - GPU depreciation: accounting life vs physical life vs resale value
 - Reserved vs on-demand GPU capacity: break-even utilization
 - Take-or-pay GPU contracts: what a reservation commits you to, why providers need it, and which terms to check
+- Options on compute: calls as a price cap for GPU renters, puts as a price floor for GPU owners, premium cost and what to check
 
 ## Pages
 - [Home](https://kavyachunduri.com/): overview, example trade lifecycle, example forward curve, writing, contact
-- [Writing](https://kavyachunduri.com/blog/): essays on the trade lifecycle, GPU-hour futures, hedging, swaps, GPU loans, depreciation, reserved capacity and take-or-pay contracts
+- [Writing](https://kavyachunduri.com/blog/): essays on the trade lifecycle, GPU-hour futures, hedging, swaps, GPU loans, depreciation, reserved capacity, take-or-pay contracts and options on compute
 - [Why derivatives break after the trade](https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html) (Dec 1, 2026)
 - [What a GPU-hour futures contract actually is](https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html) (Dec 1, 2026)
 - [Who should hedge compute, and how](https://kavyachunduri.com/blog/who-should-hedge-compute.html) (Dec 1, 2026)
@@ -23,6 +24,7 @@
 - [Why a GPU's book life and its resale value are different numbers](https://kavyachunduri.com/blog/gpu-book-life-vs-resale-value.html) (Dec 9, 2026)
 - [Reserved or on-demand GPUs: the one number to check first](https://kavyachunduri.com/blog/reserved-vs-on-demand-gpus.html) (Dec 9, 2026)
 - [Take-or-pay: what you really promise when you reserve GPUs](https://kavyachunduri.com/blog/take-or-pay-gpu-contracts.html) (Dec 11, 2026)
+- [Options on compute: paying a little now to cap what GPUs cost](https://kavyachunduri.com/blog/options-on-compute-explained.html) (Dec 15, 2026)
 - [RSS feed](https://kavyachunduri.com/feed.xml)
 
 ## Notes
