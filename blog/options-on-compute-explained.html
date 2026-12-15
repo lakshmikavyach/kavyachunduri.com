@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options on compute: paying a little now to cap what GPUs cost — Kavya</title>
+<meta name="description" content="A swap locks your GPU price both ways. An option only pays when prices move against you, for a fee up front. How calls and puts on compute work, the first public trade, and what to check.">
+<link rel="canonical" href="https://kavyachunduri.com/blog/options-on-compute-explained.html">
+<meta name="theme-color" content="#05070A">
+<meta name="author" content="Lakshmi Kavya Chunduri">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Options on compute: paying a little now to cap what GPUs cost — Kavya">
+<meta property="og:description" content="A swap locks your GPU price both ways. An option only pays when prices move against you, for a fee up front. How calls and puts on compute work, the first public trade, and what to check.">
+<meta property="og:url" content="https://kavyachunduri.com/blog/options-on-compute-explained.html">
+<meta property="og:site_name" content="Kavya — Lakshmi Kavya Chunduri">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kavyachunduri.com/og-options-on-compute.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Options on compute: paying a little now to cap what GPUs cost — Kavya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Options on compute: paying a little now to cap what GPUs cost — Kavya">
+<meta name="twitter:description" content="A swap locks your GPU price both ways. An option only pays when prices move against you, for a fee up front. How calls and puts on compute work, the first public trade, and what to check.">
+<meta name="twitter:image" content="https://kavyachunduri.com/og-options-on-compute.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Kavya — Writing" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:author" content="Lakshmi Kavya Chunduri">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.nav nav a.on{color:var(--fg)}
+.post{max-width:720px;margin:0 auto;padding:120px var(--pad) 40px}
+.post header .kicker{margin-bottom:18px}
+.post h1{font-size:clamp(38px,5.4vw,62px);margin-bottom:22px}
+.post .dek{font:400 clamp(19px,1.7vw,22px)/1.45 var(--sans);color:var(--fg-2);letter-spacing:-.01em}
+.byline{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px var(--mono);color:var(--fg-3)}
+.byline b{color:var(--fg-2);font-weight:500}
+.prose{margin-top:34px}
+.prose p,.prose li{color:#D5DAE1;font-size:18px;line-height:1.72}
+.prose p{margin:0 0 22px}
+.prose h2{font-size:clamp(26px,3vw,34px);margin:48px 0 18px;letter-spacing:-.03em;line-height:1.1}
+.prose ul,.prose ol{margin:0 0 24px 22px}
+.prose li{margin-bottom:10px}
+.prose li::marker{color:var(--acc)}
+.prose a{color:var(--acc);text-decoration:underline;text-decoration-color:rgba(79,240,164,.4);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--acc)}
+.prose strong{color:var(--fg);font-weight:600}
+.exbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:14px;padding:22px 24px 6px;margin:8px 0 28px;font-family:var(--mono)}
+.exbox .ex{display:inline-block;margin-bottom:12px}
+.exbox p,.exbox li{font:400 15px/1.7 var(--mono);color:var(--fg-2)}
+.tbl{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);color:#D5DAE1;vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-family:var(--mono);color:var(--fg)}
+.exbox .tbl th,.exbox .tbl td{padding:10px 8px;font-size:12.5px}.exbox .tbl td:first-child{font-size:12.5px}
+.defbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:14px;padding:18px 22px 4px;margin:8px 0 28px}
+.defbox .ex{display:inline-block;margin-bottom:10px;color:var(--acc);border-color:rgba(79,240,164,.45)}
+.defbox p{font-size:17px;line-height:1.65;margin:0 0 14px}
+.faq{margin:0 0 24px}.faq dt{font:600 18px/1.4 var(--sans);color:var(--fg);margin-top:20px}.faq dd{margin:6px 0 0;color:#D5DAE1;font-size:17px;line-height:1.65}
+.next{margin-top:56px;border-top:1px solid var(--line)}
+.next .kicker{margin:26px 0 6px}
+.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;flex-direction:column;align-items:stretch;gap:8px;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
+.blog-foot{max-width:900px}
+.bloglist{max-width:900px;margin:0 auto;padding:120px var(--pad) 20px}
+.bloglist h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
+.bloglist .essays{margin-top:40px}
+.bloglist .essays .d{font:400 15px/1.5 var(--sans);color:var(--fg-2);max-width:62ch}
+@media (max-width:900px){.nav nav{gap:16px}.post,.bloglist{padding-top:96px}.prose p,.prose li{font-size:17px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Options on compute: paying a little now to cap what GPUs cost", "description": "A swap locks your GPU price both ways. An option only pays when prices move against you, for a fee up front. How calls and puts on compute work, the first public trade, and what to check.", "datePublished": "2026-12-15", "url": "https://kavyachunduri.com/blog/options-on-compute-explained.html", "mainEntityOfPage": "https://kavyachunduri.com/blog/options-on-compute-explained.html", "inLanguage": "en", "wordCount": 824, "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "alternateName": "Kavya", "url": "https://kavyachunduri.com/"}, "dateModified": "2026-12-15", "image": "https://kavyachunduri.com/og-options-on-compute.png", "isAccessibleForFree": true, "publisher": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "url": "https://kavyachunduri.com/"}, "timeRequired": "PT4M"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an option on GPU compute?", "acceptedAnswer": {"@type": "Answer", "text": "A contract that gives the buyer the right, but not the obligation, to buy or sell GPU compute exposure at a set price by a set date, in exchange for an up-front fee called the premium."}}, {"@type": "Question", "name": "What is the difference between a compute option and a compute swap?", "acceptedAnswer": {"@type": "Answer", "text": "A swap locks a price in both directions, so you pay the agreed rate even if the market falls. An option buyer is protected only on one side and can lose at most the premium paid."}}, {"@type": "Question", "name": "Has anyone traded an option on GPU rental prices?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On November 17, 2026, Hyperbolic, Architect and Luxor announced an over-the-counter put option hedging about $5 million of Hyperbolic's future NVIDIA B200 rental revenue over one year."}}, {"@type": "Question", "name": "Should an AI startup buy a call or a put on compute?", "acceptedAnswer": {"@type": "Answer", "text": "A startup that rents GPUs is hurt when prices rise, so a call, which works like a price cap, matches that risk. A put protects a GPU owner against falling rental prices."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Kavya, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+    <span>Kavya</span>
+  </a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/blog/" class="on">Writing</a><a href="/#contact" class="nav__cta">Contact</a></nav>
+</header>
+<main id="main">
+<article class="post">
+  <header>
+    <p class="kicker kicker--acc">Explainer · Options</p>
+    <h1>Options on compute: paying a little now to cap what GPUs cost</h1>
+    <p class="dek">A swap locks your GPU price both ways. An option only pays when prices move against you, for a fee up front. How calls and puts on compute work, the first public trade, and what to check.</p>
+    <div class="byline"><span>By <b>Lakshmi Kavya Chunduri</b></span><span>December 15, 2026</span><span>4 min read</span></div>
+  </header>
+  <div class="prose">
+<p>Most talk about hedging GPU costs is about locking in a price. An option works differently: you pay a small fee now, and you only get paid back if prices move against you.</p>
+<p>I've been trying to understand when that trade-off makes sense for a startup. A real deal last month made it much easier to picture.</p>
+<aside class="defbox"><span class="ex">Definition</span><p><strong>Option:</strong> A contract that gives the buyer the right, but not the obligation, to buy or sell at a set price (the strike) on or before a set date. The buyer pays the seller a fee up front, called the premium. (<a href="https://architect.co/insights/education/compute-options/" rel="noopener" target="_blank">Architect</a>)</p></aside>
+<h2>The one difference that matters</h2>
+<p>A swap or a future locks you in both ways. If prices fall, you still pay the agreed rate. I wrote about that in <a href="/blog/what-a-compute-swap-is.html">what a compute swap is</a>.</p>
+<p>An option is one-sided. <a href="https://architect.co/insights/education/compute-options/" rel="noopener" target="_blank">Architect's explainer</a> puts it plainly: "For the buyer, maximum loss is limited to the premium paid. For the seller, that premium represents their maximum gain, while their potential loss can be substantially greater."</p>
+<p>That's the whole idea. The buyer pays a known amount to be protected on one side and stays free on the other.</p>
+<h2>Two sides, two options</h2>
+<p><a href="https://www.hyperbolic.ai/blog/first-otc-gpu-option" rel="noopener" target="_blank">Hyperbolic</a> describes the two exposures simply: "Operators earn less when rental prices fall, and AI teams pay more when they rise."</p>
+<ul><li><strong>If you rent GPUs</strong> (most AI startups), your risk is prices going up. A <strong>call</strong> pays when the market price rises above the strike. It works like a price cap.</li><li><strong>If you own GPUs and rent them out</strong> (a GPU cloud), your risk is prices falling. A <strong>put</strong> pays when the price falls below the strike. It works like a price floor.</li></ul>
+<h2>The first public trade was a put</h2>
+<p>On November 17, 2026, <a href="https://www.hyperbolic.ai/blog/first-otc-gpu-option" rel="noopener" target="_blank">Hyperbolic, Architect and Luxor</a> announced what they called the first over-the-counter option on GPU rental prices. It hedged about $5 million of Hyperbolic's future NVIDIA B200 rental revenue over a one-year term. If B200 rental prices fall below the agreed level, the option pays out.</p>
+<p>What I noticed: the first buyer of protection was a GPU owner, not a renter. That makes sense to me. An owner has a revenue line to defend and often a loan to repay, which I looked at in <a href="/blog/how-lenders-value-gpus-as-collateral.html">how lenders value GPUs as collateral</a>.</p>
+<p>Why a private deal and not an exchange? Hyperbolic wrote that exchange-listed compute futures "are still on hold," and that "a standardized contract may not match the hardware or rental period an operator needs to hedge." <a href="https://gammoncap.com/intelligence/compute-derivatives/" rel="noopener" target="_blank">Gammon Capital's overview</a> notes there were no exchange-listed compute options as of December 2026.</p>
+<h2>Do prices move enough to care?</h2>
+<p>From what I can see, yes. <a href="https://gpu.gl/market/" rel="noopener" target="_blank">gpu.gl's December 15, 2026 market brief</a> found H100 SXM on-demand prices from $3.49 to $11.06 per GPU-hour across 9 providers, with a middle price of $4.59.</p>
+<p>List prices also change. <a href="https://rillor.com/insights/neocloud-economics-contract-first" rel="noopener" target="_blank">Rillor</a> notes that Nebius raised its HGX H100 on-demand price from $3.85 to $4.50 per GPU-hour from October 1, 2026. By my math, that's about a 17% increase for anyone paying the list rate.</p>
+<h2>The catch: you pay for the protection</h2>
+<p>The premium is a real cost. If prices never cross the strike, the option expires and the fee is gone. It's the same logic as home insurance: most years you don't claim, and that's the good outcome.</p>
+<p>Three other things I'd watch:</p>
+<ul><li><strong>The price it pays on.</strong> The Hyperbolic option settles against a published B200 rental price series, not Hyperbolic's own invoices. If your chip or negotiated rate differs, the payout and your real bill can drift apart.</li><li><strong>Who's on the other side.</strong> In a private deal, you're relying on one counterparty to pay when you need it most.</li><li><strong>Selling options is not insurance.</strong> <a href="https://architect.co/insights/education/compute-options/" rel="noopener" target="_blank">Architect</a> also describes selling options to collect premium as income. For a seller, losses can be much larger than the fee. For a cash-tight startup, that's a bet, not a hedge.</li></ul>
+<h2>When an option might fit better than a lock</h2>
+<ul><li>You aren't sure how much compute you'll need. A swap obligates you; an unused option just expires.</li><li>You want to keep the benefit if prices fall.</li><li>You can afford a known fee, but not an open-ended loss.</li></ul>
+<h2>Questions I'd ask before buying one</h2>
+<ul><li><strong>What price does it pay on,</strong> and how closely has that tracked what I actually pay?</li><li><strong>Where is the strike</strong> compared with today's price?</li><li><strong>How much is the premium,</strong> and when is it due?</li><li><strong>Who is the counterparty,</strong> and what happens if they can't pay?</li><li><strong>Would a plain reservation do the job cheaper?</strong> See <a href="/blog/reserved-vs-on-demand-gpus.html">reserved vs on-demand GPUs</a>.</li></ul>
+<h2>Takeaway</h2>
+<p>An option is insurance on a price: a known cost now, for protection only on the side that hurts you. For a startup that isn't sure of its own demand, that flexibility can be worth more than the lowest locked-in rate. It only helps if the price it pays on moves with your real bill, so check that first.</p>
+<h2>Quick answers</h2>
+<dl class="faq"><dt>What is an option on GPU compute?</dt><dd>A contract that gives the buyer the right, but not the obligation, to buy or sell GPU compute exposure at a set price by a set date, in exchange for an up-front fee called the premium.</dd><dt>What is the difference between a compute option and a compute swap?</dt><dd>A swap locks a price in both directions, so you pay the agreed rate even if the market falls. An option buyer is protected only on one side and can lose at most the premium paid.</dd><dt>Has anyone traded an option on GPU rental prices?</dt><dd>Yes. On November 17, 2026, Hyperbolic, Architect and Luxor announced an over-the-counter put option hedging about $5 million of Hyperbolic's future NVIDIA B200 rental revenue over one year.</dd><dt>Should an AI startup buy a call or a put on compute?</dt><dd>A startup that rents GPUs is hurt when prices rise, so a call, which works like a price cap, matches that risk. A put protects a GPU owner against falling rental prices.</dd></dl>
+<p><em>This is education from public sources, not legal, trading or financial advice. Markets and terms change; check current details before relying on any of it.</em></p>
+  </div>
+  <nav class="next" aria-label="More writing">
+    <p class="kicker">Read next</p>
+    <ol class="essays"><li><a href="/blog/what-a-compute-swap-is.html"><span class="t">What a compute swap is (and why a startup would want one)</span><span class="m">Essay · December 8, 2026</span></a></li><li><a href="/blog/who-should-hedge-compute.html"><span class="t">Who should hedge compute, and how</span><span class="m">Essay · December 1, 2026</span></a></li></ol>
+    <a class="link" href="/blog/">All writing →</a>
+  </nav>
+</article>
+</main>
+<footer class="post-foot">
+  <div class="foot__row"><span>© 2026 Lakshmi Kavya Chunduri</span><span><a href="/feed.xml">RSS</a></span><span><a href="/">kavyachunduri.com</a></span></div>
+  <p class="foot__legal">Independent research and education. Not a trading venue, broker, or investment advice. Prices shown are examples, not market quotes.</p>
+</footer>
+<script data-goatcounter="https://kavyachunduri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
