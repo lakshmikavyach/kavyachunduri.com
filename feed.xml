@@ -6,7 +6,14 @@
     <atom:link href="https://kavyachunduri.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Plain-language essays by Lakshmi Kavya Chunduri on the derivatives trade lifecycle and compute (GPU) markets. Independent research and education.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <item>
+      <title>Reading a GPU rental contract: five clauses that cost startups money</title>
+      <link>https://kavyachunduri.com/blog/reading-a-gpu-rental-contract.html</link>
+      <guid isPermaLink="true">https://kavyachunduri.com/blog/reading-a-gpu-rental-contract.html</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 -0500</pubDate>
+      <description>The headline GPU-hour rate is only half the bill. Five clauses in a multi-year GPU rental contract—minimum term, late delivery, uptime credits, exit rights, and prepayments—that decide what you actually pay.</description>
+    </item>
     <item>
       <title>Options on compute: paying a little now to cap what GPUs cost</title>
       <link>https://kavyachunduri.com/blog/options-on-compute-explained.html</link>
