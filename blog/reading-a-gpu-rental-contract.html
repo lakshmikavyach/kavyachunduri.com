@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading a GPU rental contract: five clauses that cost startups money — Kavya</title>
+<meta name="description" content="The headline GPU-hour rate is only half the bill. Five clauses in a multi-year GPU rental contract—minimum term, late delivery, uptime credits, exit rights, and prepayments—that decide what you actually pay.">
+<link rel="canonical" href="https://kavyachunduri.com/blog/reading-a-gpu-rental-contract.html">
+<meta name="theme-color" content="#05070A">
+<meta name="author" content="Lakshmi Kavya Chunduri">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reading a GPU rental contract: five clauses that cost startups money — Kavya">
+<meta property="og:description" content="The headline GPU-hour rate is only half the bill. Five clauses in a multi-year GPU rental contract—minimum term, late delivery, uptime credits, exit rights, and prepayments—that decide what you actually pay.">
+<meta property="og:url" content="https://kavyachunduri.com/blog/reading-a-gpu-rental-contract.html">
+<meta property="og:site_name" content="Kavya — Lakshmi Kavya Chunduri">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kavyachunduri.com/og-gpu-rental-contract.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reading a GPU rental contract: five clauses that cost startups money — Kavya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reading a GPU rental contract: five clauses that cost startups money — Kavya">
+<meta name="twitter:description" content="The headline GPU-hour rate is only half the bill. Five clauses in a multi-year GPU rental contract—minimum term, late delivery, uptime credits, exit rights, and prepayments—that decide what you actually pay.">
+<meta name="twitter:image" content="https://kavyachunduri.com/og-gpu-rental-contract.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Kavya — Writing" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:author" content="Lakshmi Kavya Chunduri">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.nav nav a.on{color:var(--fg)}
+.post{max-width:720px;margin:0 auto;padding:120px var(--pad) 40px}
+.post header .kicker{margin-bottom:18px}
+.post h1{font-size:clamp(38px,5.4vw,62px);margin-bottom:22px}
+.post .dek{font:400 clamp(19px,1.7vw,22px)/1.45 var(--sans);color:var(--fg-2);letter-spacing:-.01em}
+.byline{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px var(--mono);color:var(--fg-3)}
+.byline b{color:var(--fg-2);font-weight:500}
+.prose{margin-top:34px}
+.prose p,.prose li{color:#D5DAE1;font-size:18px;line-height:1.72}
+.prose p{margin:0 0 22px}
+.prose h2{font-size:clamp(26px,3vw,34px);margin:48px 0 18px;letter-spacing:-.03em;line-height:1.1}
+.prose ul,.prose ol{margin:0 0 24px 22px}
+.prose li{margin-bottom:10px}
+.prose li::marker{color:var(--acc)}
+.prose a{color:var(--acc);text-decoration:underline;text-decoration-color:rgba(79,240,164,.4);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--acc)}
+.prose strong{color:var(--fg);font-weight:600}
+.exbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:14px;padding:22px 24px 6px;margin:8px 0 28px;font-family:var(--mono)}
+.exbox .ex{display:inline-block;margin-bottom:12px}
+.exbox p,.exbox li{font:400 15px/1.7 var(--mono);color:var(--fg-2)}
+.tbl{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);color:#D5DAE1;vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-family:var(--mono);color:var(--fg)}
+.exbox .tbl th,.exbox .tbl td{padding:10px 8px;font-size:12.5px}.exbox .tbl td:first-child{font-size:12.5px}
+.defbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:14px;padding:18px 22px 4px;margin:8px 0 28px}
+.defbox .ex{display:inline-block;margin-bottom:10px;color:var(--acc);border-color:rgba(79,240,164,.45)}
+.defbox p{font-size:17px;line-height:1.65;margin:0 0 14px}
+.faq{margin:0 0 24px}.faq dt{font:600 18px/1.4 var(--sans);color:var(--fg);margin-top:20px}.faq dd{margin:6px 0 0;color:#D5DAE1;font-size:17px;line-height:1.65}
+.next{margin-top:56px;border-top:1px solid var(--line)}
+.next .kicker{margin:26px 0 6px}
+.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;flex-direction:column;align-items:stretch;gap:8px;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
+.blog-foot{max-width:900px}
+.bloglist{max-width:900px;margin:0 auto;padding:120px var(--pad) 20px}
+.bloglist h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
+.bloglist .essays{margin-top:40px}
+.bloglist .essays .d{font:400 15px/1.5 var(--sans);color:var(--fg-2);max-width:62ch}
+@media (max-width:900px){.nav nav{gap:16px}.post,.bloglist{padding-top:96px}.prose p,.prose li{font-size:17px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Reading a GPU rental contract: five clauses that cost startups money", "description": "The headline GPU-hour rate is only half the bill. Five clauses in a multi-year GPU rental contract—minimum term, late delivery, uptime credits, exit rights, and prepayments—that decide what you actually pay.", "datePublished": "2026-12-18", "url": "https://kavyachunduri.com/blog/reading-a-gpu-rental-contract.html", "mainEntityOfPage": "https://kavyachunduri.com/blog/reading-a-gpu-rental-contract.html", "inLanguage": "en", "wordCount": 824, "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "alternateName": "Kavya", "url": "https://kavyachunduri.com/"}, "dateModified": "2026-12-18", "image": "https://kavyachunduri.com/og-gpu-rental-contract.png", "isAccessibleForFree": true, "publisher": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "url": "https://kavyachunduri.com/"}, "timeRequired": "PT4M"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an option on GPU compute?", "acceptedAnswer": {"@type": "Answer", "text": "A contract that gives the buyer the right, but not the obligation, to buy or sell GPU compute exposure at a set price by a set date, in exchange for an up-front fee called the premium."}}, {"@type": "Question", "name": "What is the difference between a compute option and a compute swap?", "acceptedAnswer": {"@type": "Answer", "text": "A swap locks a price in both directions, so you pay the agreed rate even if the market falls. An option buyer is protected only on one side and can lose at most the premium paid."}}, {"@type": "Question", "name": "Has anyone traded an option on GPU rental prices?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On November 17, 2026, Hyperbolic, Architect and Luxor announced an over-the-counter put option hedging about $5 million of Hyperbolic's future NVIDIA B200 rental revenue over one year."}}, {"@type": "Question", "name": "Should an AI startup buy a call or a put on compute?", "acceptedAnswer": {"@type": "Answer", "text": "A startup that rents GPUs is hurt when prices rise, so a call, which works like a price cap, matches that risk. A put protects a GPU owner against falling rental prices."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Kavya, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+    <span>Kavya</span>
+  </a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/blog/" class="on">Writing</a><a href="/#contact" class="nav__cta">Contact</a></nav>
+</header>
+<main id="main">
+<article class="post">
+  <header>
+    <p class="kicker kicker--acc">Explainer · Contracts</p>
+    <h1>Reading a GPU rental contract: five clauses that cost startups money</h1>
+    <p class="dek">The headline GPU-hour rate is only half the bill. Five clauses in a multi-year GPU rental contract—minimum term, late delivery, uptime credits, exit rights, and prepayments—that decide what you actually pay.</p>
+    <div class="byline"><span>By <b>Lakshmi Kavya Chunduri</b></span><span>December 18, 2026</span><span>5 min read</span></div>
+  </header>
+  <div class="prose">
+<p>Most founders compare GPU clouds by the hourly rate on the quote. I've been reading published cloud terms and filed GPU agreements this week, and the headline rate is only half the bill. Five clauses decide what you actually pay when a cluster arrives late, goes down, or sits idle.</p>
+<p>I've been trying to understand why standard cloud contracts feel so one-sided once you commit for a year or more. Looking at how providers finance the hardware made the wording click.</p>
+<aside class="defbox"><span class="ex">Definition</span><p><strong>GPU capacity order form:</strong> The binding schedule under a cloud provider's master agreement that sets the chip count, commitment length, delivery dates, prepayment, and exit rights. As <a href="https://www.beri.net/article/gpu-capacity-contract-terms-sla-credits-take-or-pay-delivery-risk" rel="noopener" target="_blank">The D*AI*ly Brief</a> noted in a December 2026 review of five major providers, standard web terms rarely protect multi-year buyers—the order form is where those protections have to be written.</p></aside>
+<h2>1. Minimum term and utilization math</h2>
+<p>A multi-year reservation is usually a take-or-pay promise: you pay for the capacity whether your team uses it or not. CoreWeave's fiscal 2025 Form 10-K, cited in <a href="https://www.beri.net/article/gpu-capacity-contract-terms-sla-credits-take-or-pay-delivery-risk" rel="noopener" target="_blank">The D*AI*ly Brief</a>, states that customers buy capacity on a take-or-pay basis with a weighted-average contract duration of about five years, and that those contracts back the provider's asset-level debt.</p>
+<p>Before signing a longer term for a lower rate, check how busy your GPUs will actually be. <a href="https://gpu.gl/market/" rel="noopener" target="_blank">gpu.gl's December 18, 2026 market brief</a> shows H100 SXM on-demand prices ranging from $3.49 to $11.06 per GPU-hour across nine providers (a $4.59 median). At those listed rates, a one-year commitment beats on-demand only once your GPUs are busy more than 69% of the time; a three-year commitment needs more than 43%. If your training runs are bursty, a cheap hourly rate on paper can cost more per useful hour. I walked through that break-even math in <a href="/blog/reserved-vs-on-demand-gpus.html">reserved or on-demand GPUs</a>.</p>
+<h2>2. Delivery dates and a hard long-stop</h2>
+<p>What happens if you sign today and the cluster shows up four months late? In <a href="https://www.beri.net/article/gpu-capacity-contract-terms-sla-credits-take-or-pay-delivery-risk" rel="noopener" target="_blank">The D*AI*ly Brief's December 3, 2026 review</a> of published terms for CoreWeave, Nebius, Lambda, Together AI, and AWS EC2 Capacity Blocks, not one of the five published a remedy for late delivery.</p>
+<p>Large buyers negotiate that remedy directly into the order form. <a href="https://www.infracompute.co.uk/tools/contract-library/late-delivery-credits" rel="noopener" target="_blank">InfraCompute's contract library</a> quotes two filed examples:</p>
+<ul><li><strong>Daily delay credits plus a 60-day cut-off:</strong> In the Nscale–Microsoft statement of work (Nscale S-1, Exhibit 10.19), Microsoft receives a credit of 100% of a day's fees for each day a GPU service is late, applied against the first invoices after acceptance, and may cancel a tranche not accepted within 60 days. Even there, the provider carved out delays caused by NVIDIA if binding orders were placed within 60 days of signing.</li><li><strong>A hard outside date:</strong> In Boost Run's service agreement with Cohere (Boost Run 8-K, Exhibit 10.1), every rack must be accepted by July 15, 2027, whatever the cause of delay—even force majeure—or Cohere can terminate the late racks and receive its prepayment back pro rata in three monthly instalments.</li></ul>
+<p>Without a written delivery date, a credit for missing it, and a long-stop date to walk away, a startup bears the schedule risk alone.</p>
+<h2>3. Uptime credits and short claim windows</h2>
+<p>Even after a cluster is live, published uptime promises do less than most buyers assume. According to <a href="https://www.beri.net/article/gpu-capacity-contract-terms-sla-credits-take-or-pay-delivery-risk" rel="noopener" target="_blank">The D*AI*ly Brief's December 3, 2026 comparison</a>:</p>
+<ul><li><strong>CoreWeave</strong> caps published outage credits at 50% of the monthly bill, usable only toward future usage, with a 10-day claim window and server logs required.</li><li><strong>Nebius</strong> caps published credits at 30% of the monthly bill toward future payments, with a 14-day claim window.</li><li><strong>Lambda and Together AI</strong> publish no uptime SLA in their standard terms at all.</li></ul>
+<p>Notice two details: credits rarely come back as cash, and if your engineering team misses a 10- or 14-day filing window while fighting the outage, the credit disappears.</p>
+<h2>4. Termination rights (and why lenders care)</h2>
+<p>Why do providers fight so hard against early exit? Because their lenders size the hardware loan against the contracted term. <a href="https://www.infracompute.co.uk/tools/contract-library/customer-termination-rights" rel="noopener" target="_blank">InfraCompute's review of filed termination clauses</a> notes that Microsoft's standard purchase order terms normally let it terminate with or without cause—yet both of Microsoft's filed GPU statements of work (with Nscale and IREN) strip that right out, leaving only insolvency or an uncured material breach (with a 60-day cure period in the Nscale deal).</p>
+<p>If a hyperscaler cannot keep termination for convenience, a startup probably will not get it either. As <a href="https://theinnovationattorney.com/gpu-cluster-compute-offtake-agreements/" rel="noopener" target="_blank">The Innovation Attorney</a> explains, the practical compromise is tranche-based termination: the right to exit an undelivered or failing slice of a cluster without unwinding the whole contract, rather than an all-or-nothing walk-away clause. I covered why providers lean on strict commitments in <a href="/blog/take-or-pay-gpu-contracts.html">take-or-pay GPU contracts</a>.</p>
+<h2>5. Prepayments, refunds, and financing conditions</h2>
+<p>Many reserved deals ask for significant cash up front. On standard web terms, getting that cash back is hard: <a href="https://www.beri.net/article/gpu-capacity-contract-terms-sla-credits-take-or-pay-delivery-risk" rel="noopener" target="_blank">The D*AI*ly Brief</a> notes that Lambda's published terms describe reservations as "non-cancelable" with fees "non-refundable," Together AI states "no partial refund," and AWS EC2 Capacity Blocks state "cancellations aren't allowed." If you put money down, spell out in the order form exactly when and how prepaid fees are refunded—like the three-month pro-rata refund schedule in the Boost Run–Cohere filing.</p>
+<p>One more clause worth watching on large new builds: financing conditions. <a href="https://www.infracompute.co.uk/tools/contract-library/chips-financing-condition" rel="noopener" target="_blank">InfraCompute</a> highlights that Anthropic's order with Nscale is conditional on the provider closing financing for the GPUs and data center by a long-stop date, with progress updates to the customer and a mutual walk-away right if financing fails. If your provider has not yet funded the racks it promised you, ask whether your obligation starts only after their financing closes.</p>
+<h2>Takeaway</h2>
+<p>The hourly GPU rate is the easiest number to compare and the easiest one to misread. Before signing a reservation longer than a few months, get five things in writing on the order form: a commitment length that fits your real utilization, a delivery date with a hard long-stop, clear outage remedies, tranche-level exit rights for undelivered capacity, and refund rules for any prepayment. If a provider won't put those in writing, shorter 90-day blocks or on-demand capacity can be cheaper than a discount you can't exit.</p>
+<h2>Quick answers</h2>
+<dl class="faq"><dt>Why are multi-year GPU rental contracts usually non-cancellable?</dt><dd>Cloud providers often pledge customer take-or-pay contracts to lenders to finance the underlying GPU hardware. Because lenders size the debt on the contracted term, providers remove termination-for-convenience clauses.</dd><dt>What happens if a GPU cloud delivers a reserved cluster late?</dt><dd>Standard published terms across major providers reviewed in December 2026 include no written remedy for late delivery. Larger buyers negotiate daily delay credits and a hard long-stop date after which they can cancel the late tranche and recover prepayments.</dd><dt>Do GPU cloud uptime SLAs refund cash when a cluster goes down?</dt><dd>Usually no. Published SLAs at providers such as CoreWeave (up to 50% of a monthly bill) and Nebius (up to 30%) pay credits only toward future usage and require claims within 10 to 14 days, while some providers publish no uptime SLA at all.</dd><dt>When does a one-year GPU commitment beat on-demand pricing?</dt><dd>According to gpu.gl's December 18, 2026 market brief, a one-year H100 SXM commitment beats on-demand pricing once GPUs are busy more than 69% of the time, and a three-year commitment once they are busy more than 43% of the time.</dd></dl>
+<p><em>This is education from public sources, not legal, trading or financial advice. Markets and terms change; check current details before relying on any of it.</em></p>
+  </div>
+  <nav class="next" aria-label="More writing">
+    <p class="kicker">Read next</p>
+    <ol class="essays"><li><a href="/blog/take-or-pay-gpu-contracts.html"><span class="t">Take-or-pay: what you really promise when you reserve GPUs</span><span class="m">Essay · December 11, 2026</span></a></li><li><a href="/blog/reserved-vs-on-demand-gpus.html"><span class="t">Reserved or on-demand GPUs: the one number to check first</span><span class="m">Essay · December 9, 2026</span></a></li></ol>
+    <a class="link" href="/blog/">All writing →</a>
+  </nav>
+</article>
+</main>
+<footer class="post-foot">
+  <div class="foot__row"><span>© 2026 Lakshmi Kavya Chunduri</span><span><a href="/feed.xml">RSS</a></span><span><a href="/">kavyachunduri.com</a></span></div>
+  <p class="foot__legal">Independent research and education. Not a trading venue, broker, or investment advice. Prices shown are examples, not market quotes.</p>
+</footer>
+<script data-goatcounter="https://kavyachunduri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
