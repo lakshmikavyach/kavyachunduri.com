@@ -6,7 +6,14 @@
     <atom:link href="https://kavyachunduri.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Plain-language essays by Lakshmi Kavya Chunduri on the derivatives trade lifecycle and compute (GPU) markets. Independent research and education.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <item>
+      <title>Spot GPUs: what you give up for the lower price</title>
+      <link>https://kavyachunduri.com/blog/spot-gpu-pricing-explained.html</link>
+      <guid isPermaLink="true">https://kavyachunduri.com/blog/spot-gpu-pricing-explained.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 -0500</pubDate>
+      <description>Spot GPUs cost less because the provider can take them back. How the deal works, why the live price can climb past the regular one, and one division that shows what a finished hour really costs.</description>
+    </item>
     <item>
       <title>Reading a GPU rental contract: five clauses that cost startups money</title>
       <link>https://kavyachunduri.com/blog/reading-a-gpu-rental-contract.html</link>
