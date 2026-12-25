@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepaying for GPUs makes you the lender — Kavya</title>
+<meta name="description" content="Pay for months of GPU time up front and you've lent your cloud money, usually with no collateral. What happens if the provider fails, how to size the risk, and what to ask for instead.">
+<link rel="canonical" href="https://kavyachunduri.com/blog/gpu-prepayment-risk.html">
+<meta name="theme-color" content="#05070A">
+<meta name="author" content="Lakshmi Kavya Chunduri">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prepaying for GPUs makes you the lender — Kavya">
+<meta property="og:description" content="Pay for months of GPU time up front and you've lent your cloud money, usually with no collateral. What happens if the provider fails, how to size the risk, and what to ask for instead.">
+<meta property="og:url" content="https://kavyachunduri.com/blog/gpu-prepayment-risk.html">
+<meta property="og:site_name" content="Kavya — Lakshmi Kavya Chunduri">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kavyachunduri.com/og-gpu-prepayment-risk.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prepaying for GPUs makes you the lender — Kavya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prepaying for GPUs makes you the lender — Kavya">
+<meta name="twitter:description" content="Pay for months of GPU time up front and you've lent your cloud money, usually with no collateral. What happens if the provider fails, how to size the risk, and what to ask for instead.">
+<meta name="twitter:image" content="https://kavyachunduri.com/og-gpu-prepayment-risk.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Kavya — Writing" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:author" content="Lakshmi Kavya Chunduri">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.nav nav a.on{color:var(--fg)}
+.post{max-width:720px;margin:0 auto;padding:120px var(--pad) 40px}
+.post header .kicker{margin-bottom:18px}
+.post h1{font-size:clamp(38px,5.4vw,62px);margin-bottom:22px}
+.post .dek{font:400 clamp(19px,1.7vw,22px)/1.45 var(--sans);color:var(--fg-2);letter-spacing:-.01em}
+.byline{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px var(--mono);color:var(--fg-3)}
+.byline b{color:var(--fg-2);font-weight:500}
+.prose{margin-top:34px}
+.prose p,.prose li{color:#D5DAE1;font-size:18px;line-height:1.72}
+.prose p{margin:0 0 22px}
+.prose h2{font-size:clamp(26px,3vw,34px);margin:48px 0 18px;letter-spacing:-.03em;line-height:1.1}
+.prose ul,.prose ol{margin:0 0 24px 22px}
+.prose li{margin-bottom:10px}
+.prose li::marker{color:var(--acc)}
+.prose a{color:var(--acc);text-decoration:underline;text-decoration-color:rgba(79,240,164,.4);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--acc)}
+.prose strong{color:var(--fg);font-weight:600}
+.exbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:14px;padding:22px 24px 6px;margin:8px 0 28px;font-family:var(--mono)}
+.exbox .ex{display:inline-block;margin-bottom:12px}
+.exbox p,.exbox li{font:400 15px/1.7 var(--mono);color:var(--fg-2)}
+.tbl{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);color:#D5DAE1;vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-family:var(--mono);color:var(--fg)}
+.exbox .tbl th,.exbox .tbl td{padding:10px 8px;font-size:12.5px}.exbox .tbl td:first-child{font-size:12.5px}
+.defbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:14px;padding:18px 22px 4px;margin:8px 0 28px}
+.defbox .ex{display:inline-block;margin-bottom:10px;color:var(--acc);border-color:rgba(79,240,164,.45)}
+.defbox p{font-size:17px;line-height:1.65;margin:0 0 14px}
+.faq{margin:0 0 24px}.faq dt{font:600 18px/1.4 var(--sans);color:var(--fg);margin-top:20px}.faq dd{margin:6px 0 0;color:#D5DAE1;font-size:17px;line-height:1.65}
+.next{margin-top:56px;border-top:1px solid var(--line)}
+.next .kicker{margin:26px 0 6px}
+.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;flex-direction:column;align-items:stretch;gap:8px;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
+.blog-foot{max-width:900px}
+.bloglist{max-width:900px;margin:0 auto;padding:120px var(--pad) 20px}
+.bloglist h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
+.bloglist .essays{margin-top:40px}
+.bloglist .essays .d{font:400 15px/1.5 var(--sans);color:var(--fg-2);max-width:62ch}
+@media (max-width:900px){.nav nav{gap:16px}.post,.bloglist{padding-top:96px}.prose p,.prose li{font-size:17px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Prepaying for GPUs makes you the lender", "description": "Pay for months of GPU time up front and you've lent your cloud money, usually with no collateral. What happens if the provider fails, how to size the risk, and what to ask for instead.", "datePublished": "2026-12-25", "url": "https://kavyachunduri.com/blog/gpu-prepayment-risk.html", "mainEntityOfPage": "https://kavyachunduri.com/blog/gpu-prepayment-risk.html", "inLanguage": "en", "wordCount": 1203, "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "alternateName": "Kavya", "url": "https://kavyachunduri.com/"}, "dateModified": "2026-12-25", "image": "https://kavyachunduri.com/og-gpu-prepayment-risk.png", "isAccessibleForFree": true, "publisher": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "url": "https://kavyachunduri.com/"}, "timeRequired": "PT5M"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is GPU prepayment risk?","acceptedAnswer":{"@type":"Answer","text":"It is the chance of losing money you paid a GPU cloud in advance because the provider fails before delivering the hours. The amount at risk at any moment is the cash you have paid minus the service you have received."}},{"@type":"Question","name":"What happens to a GPU prepayment if the provider goes bankrupt?","acceptedAnswer":{"@type":"Answer","text":"In a US bankruptcy, the unused part of a prepayment is usually an unsecured claim unless you hold something like a letter of credit or escrow. Secured lenders are paid from their collateral first, and unsecured creditors may recover only part of what they are owed."}},{"@type":"Question","name":"Does a refund clause protect a GPU prepayment?","acceptedAnswer":{"@type":"Answer","text":"Only while the provider can pay. A refund clause gives you the right to the money, but in a bankruptcy that right usually becomes another unsecured claim. Escrow or a bank's letter of credit gives you somewhere else to collect."}},{"@type":"Question","name":"How can a startup reduce prepayment risk?","acceptedAnswer":{"@type":"Answer","text":"Pay in smaller stages tied to accepted delivery, keep the deposit small, ask for escrow or a standby letter of credit on large amounts, and compare the prepay discount with the most you could lose."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Kavya, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+    <span>Kavya</span>
+  </a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/blog/" class="on">Writing</a><a href="/#contact" class="nav__cta">Contact</a></nav>
+</header>
+<main id="main">
+<article class="post">
+  <header>
+    <p class="kicker kicker--acc">Explainer · Credit risk</p>
+    <h1>Prepaying for GPUs makes you the lender</h1>
+    <p class="dek">Pay for months of GPU time up front and you've lent your cloud money, usually with no collateral. What happens if the provider fails, how to size the risk, and what to ask for instead.</p>
+    <div class="byline"><span>By <b>Lakshmi Kavya Chunduri</b></span><span>December 25, 2026</span><span>5 min read</span></div>
+  </header>
+  <div class="prose">
+<p>I've been trying to understand what a GPU prepayment really is. On the invoice it looks like a discount: pay for the year now, get a lower rate. On the provider's balance sheet it looks like something else. It's money they owe.</p>
+<p>That makes the customer a lender, usually one with no collateral. I think it's worth asking a lender's question before wiring the money: what happens if they can't deliver?</p>
+<p>The question feels timely. On December 9, the GPU cloud Nscale began winding down construction at its West Virginia campus because full project financing wasn't in place, <a href="https://www.techtimes.com/articles/332498/20261211/nscale-pauses-anthropic-data-center-build-reported-exit-clause-hinges-financing-close.htm" rel="noopener" target="_blank">TechTimes reported</a>. A pause isn't a failure. But it shows that a signed order and a funded build are two different things.</p>
+<aside class="defbox"><span class="ex">Definition</span><p><strong>Prepayment risk:</strong> the chance of losing money you paid in advance because the seller fails before delivering. The amount at risk today is the cash you've paid, minus the service you've received.</p></aside>
+<h2>How common is this?</h2>
+<p>Very, at the large end. CoreWeave says its committed contracts typically include a prepayment, with a weighted average of <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/0001769628-26-000465-index.htm" rel="noopener" target="_blank">15% to 25% of total contract value</a>. On September 30, 2026, its balance sheet showed <a href="https://www.morningstar.com/news/business-wire/20261110351463/coreweave-reports-strong-third-quarter-2026-results" rel="noopener" target="_blank">about $10.0 billion of deferred revenue</a>: $2.3 billion current and $7.7 billion longer-term. Deferred revenue is, broadly, money billed or collected before the service is delivered.</p>
+<p>That isn't a sign of trouble. It's how a fast build gets funded. Smaller buyers do it too: Together AI's docs say a reserved cluster is <a href="https://docs.together.ai/docs/gpu-clusters-billing" rel="noopener" target="_blank">charged upfront for the full period and is non-refundable</a>.</p>
+<h2>What happened to one customer who prepaid</h2>
+<p>I looked for a real case and found one next door, in bitcoin mining. Compute North ran data centers that hosted other companies' machines. It filed for bankruptcy in September 2022.</p>
+<p>Its customer Marathon Digital had <a href="https://www.sec.gov/Archives/edgar/data/1507605/000149315223039927/R17.htm" rel="noopener" target="_blank">about $50 million in operating deposits</a> there, plus a $21 million unsecured loan and $10 million of preferred stock. Here's how that went, from Marathon's own filings:</p>
+<ul>
+<li>It wrote off <strong>$55.7 million</strong> in 2022.</li>
+<li>Its claims were settled as a single <strong>$40 million unsecured claim</strong>.</li>
+<li>Compute North projected that general unsecured creditors would recover <a href="https://www.sec.gov/Archives/edgar/data/1507605/000150760525000003/R26.htm" rel="noopener" target="_blank">anywhere from 8% to 65%</a>.</li>
+<li>In its report for 2024, two years after the filing, Marathon said it still couldn't predict how much it would get, or when.</li>
+</ul>
+<p>It isn't a GPU cloud, and one case isn't a forecast. What stayed with me is the wait. A startup could run out of cash long before the claim is paid.</p>
+<h2>Why the customer stands near the back</h2>
+<p>Lenders to GPU clouds often hold a claim on the machines and the customer contracts. I wrote about that in <a href="/blog/how-lenders-value-gpus-as-collateral.html">how lenders value GPUs as collateral</a>. A customer who prepaid usually holds a promise.</p>
+<p>Two details of US bankruptcy law surprised me:</p>
+<ul>
+<li><strong>The deposit protection isn't for companies.</strong> The law gives some customer deposits priority, but only for individuals buying for <a href="https://www.law.cornell.edu/uscode/text/11/507" rel="noopener" target="_blank">personal, family or household use</a>.</li>
+<li><strong>You may not be able to walk away.</strong> Clauses that end a contract because the other side filed for bankruptcy are <a href="https://www.amcompute.com/blog/what-happens-to-gpus-when-a-neocloud-goes-bankrupt" rel="noopener" target="_blank">generally unenforceable</a>. The provider gets to choose whether to keep your contract or drop it.</li>
+</ul>
+<h2>Sizing it: what could you lose, and when?</h2>
+<aside class="exbox"><span class="ex">Example · made-up numbers</span>
+<p>A startup needs $100,000 of GPU time a month for 12 months. Prepaying the year earns 10% off. The provider fails right after month 6, and unsecured creditors get back 30%.</p>
+<div class="tbl"><table><thead><tr><th>Plan</th><th>At risk, day one</th><th>At risk, month 6</th><th>Lost after 30% back</th></tr></thead><tbody>
+<tr><td>Prepay the year</td><td>$1,080,000</td><td>$540,000</td><td>$378,000</td></tr>
+<tr><td>25% deposit, then month-end bills</td><td>$300,000</td><td>$300,000</td><td>$210,000</td></tr>
+<tr><td>Pay each month in advance</td><td>$100,000</td><td>$100,000</td><td>$70,000</td></tr>
+</tbody></table></div>
+<p>Month 6 is taken just after the next monthly payment. The deposit is held until the end.</p>
+</aside>
+<p>The full-year discount is worth $120,000. The loss halfway through is $378,000. So the discount is really interest on a loan, and the question is whether it pays enough for the risk.</p>
+<p>This leaves out the cost of finding replacement GPUs in a hurry, which could hurt more than the lost cash.</p>
+<h2>A refund clause isn't the same as protection</h2>
+<p>This is the part I had wrong. I assumed "refundable" meant safe. But a refund is paid by the same company that just failed. It helps when the provider is late and healthy. It helps far less when the provider is broke.</p>
+<p>Protection means someone or something else stands behind the money:</p>
+<ul>
+<li><strong>Pay in stages.</strong> <a href="https://www.beri.net/article/gpu-capacity-contract-terms-sla-credits-take-or-pay-delivery-risk" rel="noopener" target="_blank">Beri's contract guide</a> suggests releasing prepaid money at milestones: power ready, racks running, cluster accepted.</li>
+<li><strong>Escrow.</strong> A third party holds the cash until the milestone is met.</li>
+<li><strong>Standby letter of credit.</strong> The provider's bank promises to pay you if the provider doesn't. It can back <a href="https://www.ossianocapital.com/trade-finance-guide/instrument-standby-letter-of-credit" rel="noopener" target="_blank">the return of an advance payment</a>. It costs the provider money, so expect to negotiate.</li>
+<li><strong>A smaller deposit.</strong> The simplest option, even if the hourly rate goes up.</li>
+</ul>
+<p>Asking isn't rude. CoreWeave says it manages its own customers' credit risk with <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/0001769628-26-000465-index.htm" rel="noopener" target="_blank">prepayments, and may use letters of credit and guarantees</a>. Providers check whether you can pay. You can check whether they can deliver.</p>
+<p>The biggest buyers already do. Anthropic's fees to Nscale reportedly start <a href="https://www.techtimes.com/articles/332498/20261211/nscale-pauses-anthropic-data-center-build-reported-exit-clause-hinges-financing-close.htm" rel="noopener" target="_blank">only once delivered capacity is accepted</a>.</p>
+<h2>Five questions I'd ask before wiring money</h2>
+<ol>
+<li>What's the most we'd have at risk on any single day?</li>
+<li>Is the capacity running today, or still being built?</li>
+<li>Which legal entity takes our money, and does its parent guarantee the refund?</li>
+<li>Do lenders have a claim on the machines we'd be using?</li>
+<li>If this provider stopped tomorrow, could we survive losing the cash and the GPUs together?</li>
+</ol>
+<h2>Takeaway</h2>
+<p>A prepayment is a loan with a discount attached. Before you sign, work out the most you could have at risk, then compare it with what the discount saves you. If losing that amount would end the company, pay in stages, even at a higher rate.</p>
+<h2>Quick answers</h2>
+<dl class="faq"><dt>What is GPU prepayment risk?</dt><dd>It is the chance of losing money you paid a GPU cloud in advance because the provider fails before delivering the hours. The amount at risk at any moment is the cash you have paid minus the service you have received.</dd><dt>What happens to a GPU prepayment if the provider goes bankrupt?</dt><dd>In a US bankruptcy, the unused part of a prepayment is usually an unsecured claim unless you hold something like a letter of credit or escrow. Secured lenders are paid from their collateral first, and unsecured creditors may recover only part of what they are owed.</dd><dt>Does a refund clause protect a GPU prepayment?</dt><dd>Only while the provider can pay. A refund clause gives you the right to the money, but in a bankruptcy that right usually becomes another unsecured claim. Escrow or a bank's letter of credit gives you somewhere else to collect.</dd><dt>How can a startup reduce prepayment risk?</dt><dd>Pay in smaller stages tied to accepted delivery, keep the deposit small, ask for escrow or a standby letter of credit on large amounts, and compare the prepay discount with the most you could lose.</dd></dl>
+<p><em>This is education from public sources, not legal, trading or financial advice. Bankruptcy outcomes depend on the contract and the country, so ask a lawyer before a large prepayment.</em></p>
+  </div>
+  <nav class="next" aria-label="More writing">
+    <p class="kicker">Read next</p>
+    <ol class="essays"><li><a href="/blog/reading-a-gpu-rental-contract.html"><span class="t">Reading a GPU rental contract: five clauses that cost startups money</span><span class="m">Essay · December 18, 2026</span></a></li><li><a href="/blog/how-lenders-value-gpus-as-collateral.html"><span class="t">How lenders decide how much to lend against a GPU</span><span class="m">Essay · December 9, 2026</span></a></li></ol>
+    <a class="link" href="/blog/">All writing →</a>
+  </nav>
+</article>
+</main>
+<footer class="post-foot">
+  <div class="foot__row"><span>© 2026 Lakshmi Kavya Chunduri</span><span><a href="/feed.xml">RSS</a></span><span><a href="/">kavyachunduri.com</a></span></div>
+  <p class="foot__legal">Independent research and education. Not a trading venue, broker, or investment advice. Prices shown are examples, not market quotes.</p>
+</footer>
+<script data-goatcounter="https://kavyachunduri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
