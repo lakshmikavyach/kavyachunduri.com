@@ -6,7 +6,14 @@
     <atom:link href="https://kavyachunduri.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Plain-language essays by Lakshmi Kavya Chunduri on the derivatives trade lifecycle and compute (GPU) markets. Independent research and education.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <item>
+      <title>Prepaying for GPUs makes you the lender</title>
+      <link>https://kavyachunduri.com/blog/gpu-prepayment-risk.html</link>
+      <guid isPermaLink="true">https://kavyachunduri.com/blog/gpu-prepayment-risk.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 -0500</pubDate>
+      <description>Pay for months of GPU time up front and you've lent your cloud money, usually with no collateral. What happens if the provider fails, how to size the risk, and what to ask for instead.</description>
+    </item>
     <item>
       <title>Spot GPUs: what you give up for the lower price</title>
       <link>https://kavyachunduri.com/blog/spot-gpu-pricing-explained.html</link>

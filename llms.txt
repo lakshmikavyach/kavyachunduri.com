@@ -14,10 +14,11 @@
 - Options on compute: calls as a price cap for GPU renters, puts as a price floor for GPU owners, premium cost and what to check
 - Reading a GPU rental contract: minimum term, late delivery and long-stop dates, uptime credits, termination rights, and prepayment refunds
 - Spot (preemptible, interruptible) GPUs: why they cost less, how much warning clouds give, live prices, and cost per finished hour
+- GPU prepayment risk: why a customer who prepays is usually an unsecured creditor, how to size the money at risk, and protections such as staged payments, escrow and letters of credit
 
 ## Pages
 - [Home](https://kavyachunduri.com/): overview, example trade lifecycle, example forward curve, writing, contact
-- [Writing](https://kavyachunduri.com/blog/): essays on the trade lifecycle, GPU-hour futures, hedging, swaps, GPU loans, depreciation, reserved capacity, take-or-pay contracts, options on compute, GPU rental contracts and spot GPUs
+- [Writing](https://kavyachunduri.com/blog/): essays on the trade lifecycle, GPU-hour futures, hedging, swaps, GPU loans, depreciation, reserved capacity, take-or-pay contracts, options on compute, GPU rental contracts, spot GPUs and prepayment risk
 - [Why derivatives break after the trade](https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html) (Dec 1, 2026)
 - [What a GPU-hour futures contract actually is](https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html) (Dec 1, 2026)
 - [Who should hedge compute, and how](https://kavyachunduri.com/blog/who-should-hedge-compute.html) (Dec 1, 2026)
@@ -29,6 +30,7 @@
 - [Options on compute: paying a little now to cap what GPUs cost](https://kavyachunduri.com/blog/options-on-compute-explained.html) (Dec 15, 2026)
 - [Reading a GPU rental contract: five clauses that cost startups money](https://kavyachunduri.com/blog/reading-a-gpu-rental-contract.html) (Dec 18, 2026)
 - [Spot GPUs: what you give up for the lower price](https://kavyachunduri.com/blog/spot-gpu-pricing-explained.html) (Dec 22, 2026)
+- [Prepaying for GPUs makes you the lender](https://kavyachunduri.com/blog/gpu-prepayment-risk.html) (Dec 25, 2026)
 - [RSS feed](https://kavyachunduri.com/feed.xml)
 
 ## Notes
