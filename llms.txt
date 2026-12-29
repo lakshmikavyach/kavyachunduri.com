@@ -31,6 +31,7 @@
 - [Reading a GPU rental contract: five clauses that cost startups money](https://kavyachunduri.com/blog/reading-a-gpu-rental-contract.html) (Dec 18, 2026)
 - [Spot GPUs: what you give up for the lower price](https://kavyachunduri.com/blog/spot-gpu-pricing-explained.html) (Dec 22, 2026)
 - [Prepaying for GPUs makes you the lender](https://kavyachunduri.com/blog/gpu-prepayment-risk.html) (Dec 25, 2026)
+- [Cloud spend commitments: you're promising dollars, not GPUs](https://kavyachunduri.com/blog/cloud-spend-commitments-explained.html) (Dec 29, 2026)
 - [RSS feed](https://kavyachunduri.com/feed.xml)
 
 ## Notes

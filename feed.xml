@@ -6,7 +6,14 @@
     <atom:link href="https://kavyachunduri.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Plain-language essays by Lakshmi Kavya Chunduri on the derivatives trade lifecycle and compute (GPU) markets. Independent research and education.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <item>
+      <title>Cloud spend commitments: you're promising dollars, not GPUs</title>
+      <link>https://kavyachunduri.com/blog/cloud-spend-commitments-explained.html</link>
+      <guid isPermaLink="true">https://kavyachunduri.com/blog/cloud-spend-commitments-explained.html</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 -0500</pubDate>
+      <description>A big cloud discount usually comes with a promise to spend. What the three kinds of commitment buy, why a discount isn't a guaranteed GPU, and the one check that shows whether the promise pays off.</description>
+    </item>
     <item>
       <title>Prepaying for GPUs makes you the lender</title>
       <link>https://kavyachunduri.com/blog/gpu-prepayment-risk.html</link>
