@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud spend commitments: you're promising dollars, not GPUs — Kavya</title>
+<meta name="description" content="A big cloud discount usually comes with a promise to spend. What the three kinds of commitment buy, why a discount isn't a guaranteed GPU, and the one check that shows whether the promise pays off.">
+<link rel="canonical" href="https://kavyachunduri.com/blog/cloud-spend-commitments-explained.html">
+<meta name="theme-color" content="#05070A">
+<meta name="author" content="Lakshmi Kavya Chunduri">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cloud spend commitments: you're promising dollars, not GPUs — Kavya">
+<meta property="og:description" content="A big cloud discount usually comes with a promise to spend. What the three kinds of commitment buy, why a discount isn't a guaranteed GPU, and the one check that shows whether the promise pays off.">
+<meta property="og:url" content="https://kavyachunduri.com/blog/cloud-spend-commitments-explained.html">
+<meta property="og:site_name" content="Kavya — Lakshmi Kavya Chunduri">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kavyachunduri.com/og-cloud-spend-commitments.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cloud spend commitments: you're promising dollars, not GPUs — Kavya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloud spend commitments: you're promising dollars, not GPUs — Kavya">
+<meta name="twitter:description" content="A big cloud discount usually comes with a promise to spend. What the three kinds of commitment buy, why a discount isn't a guaranteed GPU, and the one check that shows whether the promise pays off.">
+<meta name="twitter:image" content="https://kavyachunduri.com/og-cloud-spend-commitments.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Kavya — Writing" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:author" content="Lakshmi Kavya Chunduri">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.nav nav a.on{color:var(--fg)}
+.post{max-width:720px;margin:0 auto;padding:120px var(--pad) 40px}
+.post header .kicker{margin-bottom:18px}
+.post h1{font-size:clamp(38px,5.4vw,62px);margin-bottom:22px}
+.post .dek{font:400 clamp(19px,1.7vw,22px)/1.45 var(--sans);color:var(--fg-2);letter-spacing:-.01em}
+.byline{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px var(--mono);color:var(--fg-3)}
+.byline b{color:var(--fg-2);font-weight:500}
+.prose{margin-top:34px}
+.prose p,.prose li{color:#D5DAE1;font-size:18px;line-height:1.72}
+.prose p{margin:0 0 22px}
+.prose h2{font-size:clamp(26px,3vw,34px);margin:48px 0 18px;letter-spacing:-.03em;line-height:1.1}
+.prose ul,.prose ol{margin:0 0 24px 22px}
+.prose li{margin-bottom:10px}
+.prose li::marker{color:var(--acc)}
+.prose a{color:var(--acc);text-decoration:underline;text-decoration-color:rgba(79,240,164,.4);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--acc)}
+.prose strong{color:var(--fg);font-weight:600}
+.exbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:14px;padding:22px 24px 6px;margin:8px 0 28px;font-family:var(--mono)}
+.exbox .ex{display:inline-block;margin-bottom:12px}
+.exbox p,.exbox li{font:400 15px/1.7 var(--mono);color:var(--fg-2)}
+.tbl{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);color:#D5DAE1;vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-family:var(--mono);color:var(--fg)}
+.exbox .tbl th,.exbox .tbl td{padding:10px 8px;font-size:12.5px}.exbox .tbl td:first-child{font-size:12.5px}
+.defbox{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:14px;padding:18px 22px 4px;margin:8px 0 28px}
+.defbox .ex{display:inline-block;margin-bottom:10px;color:var(--acc);border-color:rgba(79,240,164,.45)}
+.defbox p{font-size:17px;line-height:1.65;margin:0 0 14px}
+.faq{margin:0 0 24px}.faq dt{font:600 18px/1.4 var(--sans);color:var(--fg);margin-top:20px}.faq dd{margin:6px 0 0;color:#D5DAE1;font-size:17px;line-height:1.65}
+.next{margin-top:56px;border-top:1px solid var(--line)}
+.next .kicker{margin:26px 0 6px}
+.post-foot,.blog-foot{max-width:720px;margin:40px auto 0;padding:18px var(--pad) 40px;display:flex;flex-direction:column;align-items:stretch;gap:8px;font-size:12px;color:var(--fg-3);border-top:1px solid var(--line)}
+.blog-foot{max-width:900px}
+.bloglist{max-width:900px;margin:0 auto;padding:120px var(--pad) 20px}
+.bloglist h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
+.bloglist .essays{margin-top:40px}
+.bloglist .essays .d{font:400 15px/1.5 var(--sans);color:var(--fg-2);max-width:62ch}
+@media (max-width:900px){.nav nav{gap:16px}.post,.bloglist{padding-top:96px}.prose p,.prose li{font-size:17px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cloud spend commitments: you're promising dollars, not GPUs", "description": "A big cloud discount usually comes with a promise to spend. What the three kinds of commitment buy, why a discount isn't a guaranteed GPU, and the one check that shows whether the promise pays off.", "datePublished": "2026-12-29", "url": "https://kavyachunduri.com/blog/cloud-spend-commitments-explained.html", "mainEntityOfPage": "https://kavyachunduri.com/blog/cloud-spend-commitments-explained.html", "inLanguage": "en", "wordCount": 1061, "author": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "alternateName": "Kavya", "url": "https://kavyachunduri.com/"}, "dateModified": "2026-12-29", "image": "https://kavyachunduri.com/og-cloud-spend-commitments.png", "isAccessibleForFree": true, "publisher": {"@type": "Person", "name": "Lakshmi Kavya Chunduri", "url": "https://kavyachunduri.com/"}, "timeRequired": "PT5M"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a committed-spend agreement with a cloud provider?","acceptedAnswer":{"@type":"Answer","text":"It is a contract where you promise a cloud a minimum amount of spending, either per hour or in total over a term of usually one to three years, in return for lower prices. If you spend less than you promised, you can still owe the difference."}},{"@type":"Question","name":"Does a cloud spend commitment guarantee GPU capacity?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. AWS says Savings Plans do not provide capacity reservations, so capacity is reserved separately. Google requires GPU commitments to have reservations attached. Check whether your own contract holds the machines for you."}},{"@type":"Question","name":"What happens if you don't meet a cloud spend commitment?","acceptedAnswer":{"@type":"Answer","text":"You generally still pay. Google bills resource-based commitments monthly whether or not you use them, AWS Savings Plans can't be cancelled during the term, and Microsoft's billing API includes an operation to charge a MACC shortfall."}},{"@type":"Question","name":"How do I know if a commitment discount is worth it?","acceptedAnswer":{"@type":"Answer","text":"It pays off only if your usage at full list price would have been more than the amount you committed. With a 20% discount, your discounted spending must reach at least 80% of the commitment just to break even."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Kavya, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+    <span>Kavya</span>
+  </a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/blog/" class="on">Writing</a><a href="/#contact" class="nav__cta">Contact</a></nav>
+</header>
+<main id="main">
+<article class="post">
+  <header>
+    <p class="kicker kicker--acc">Explainer · Cloud contracts</p>
+    <h1>Cloud spend commitments: you're promising dollars, not GPUs</h1>
+    <p class="dek">A big cloud discount usually comes with a promise to spend. What the three kinds of commitment buy, why a discount isn't a guaranteed GPU, and the one check that shows whether the promise pays off.</p>
+    <div class="byline"><span>By <b>Lakshmi Kavya Chunduri</b></span><span>December 29, 2026</span><span>5 min read</span></div>
+  </header>
+  <div class="prose">
+<p>A big cloud discount usually comes with a promise attached: spend a set amount over a few years, and the price drops.</p>
+<p>I've been trying to understand what that promise actually buys. Mostly, it buys a price. It doesn't always buy a GPU.</p>
+<p>The structure shows up at every size. OpenAI has <a href="https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/" rel="noopener" target="_blank">contracted to purchase an incremental $250 billion of Azure services</a>, and Anthropic has <a href="https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/" rel="noopener" target="_blank">committed to purchase $30 billion of Azure compute capacity</a>. A startup signing a three-year deal makes a smaller version of the same promise.</p>
+<aside class="defbox"><span class="ex">Definition</span><p><strong>Committed-spend agreement:</strong> a contract where you promise a cloud a minimum amount of spending, per hour or over a term, in return for lower prices. If you spend less, you can still owe the difference.</p></aside>
+<h2>Three shapes of the promise</h2>
+<p>Reading the big clouds' own documentation, I found three shapes:</p>
+<div class="tbl"><table><thead><tr><th>You promise</th><th>Public example</th></tr></thead><tbody>
+<tr><td>A total over the term</td><td>Microsoft Azure Consumption Commitment (MACC): an organization <a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/track-consumption-commitment" rel="noopener" target="_blank">commits to a specified level of Azure spending over a defined period</a>.</td></tr>
+<tr><td>Dollars per hour</td><td>AWS Savings Plans: <a href="https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html" rel="noopener" target="_blank">a consistent amount of compute usage, measured in $/hour</a>, for one or three years. Google's compute flexible commitments work on <a href="https://docs.cloud.google.com/compute/docs/instances/committed-use-discounts-overview" rel="noopener" target="_blank">a minimum amount of hourly spend</a>.</td></tr>
+<tr><td>Specific machines</td><td>Google resource-based commitments: <a href="https://docs.cloud.google.com/compute/docs/instances/committed-use-discounts-overview" rel="noopener" target="_blank">a minimum amount of resources, such as vCPUs, memory or GPUs, in one region</a>, for one or three years.</td></tr>
+</tbody></table></div>
+<p>The first two follow your spending around: eligible usage counts wherever it lands. The third is tied to particular hardware in a particular place.</p>
+<h2>A discount is not a GPU</h2>
+<p>This was the part I hadn't appreciated. AWS says plainly that <a href="https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html" rel="noopener" target="_blank">Savings Plans don't provide capacity reservations</a>. You reserve capacity separately, and the plan's discount then applies to it.</p>
+<p>Google handles GPUs the other way. When you buy a commitment for any GPUs, <a href="https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations" rel="noopener" target="_blank">you must reserve those GPUs and attach the reservations</a> to the commitment.</p>
+<p>So the same word, "commitment," can mean "I'll pay this much" or "I'll pay this much and the machines are held for me." For a training run with a deadline, that difference matters more than the discount.</p>
+<h2>What happens if you spend less</h2>
+<ul>
+<li><strong>Google:</strong> for resource-based commitments, you're <a href="https://docs.cloud.google.com/compute/docs/instances/committed-use-discounts-overview" rel="noopener" target="_blank">billed monthly until the end of the term, whether or not you use the resources</a>, and you can't cancel after purchase.</li>
+<li><strong>AWS:</strong> Savings Plans <a href="https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html" rel="noopener" target="_blank">can't be cancelled during the term</a>.</li>
+<li><strong>Microsoft:</strong> the portal marks a MACC "Expired" when the end date passes <a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/track-consumption-commitment" rel="noopener" target="_blank">without the commitment being fully met</a>, and the billing API includes an operation to <a href="https://learn.microsoft.com/en-us/rest/api/billingbenefits/maccs/charge-shortfall?view=rest-billingbenefits-2026-06-01" rel="noopener" target="_blank">charge the shortfall</a>, the outstanding amount, to the customer's account.</li>
+</ul>
+<p>Your own contract decides the details. But the direction is the same everywhere: the promise is yours to keep, even if your plans change.</p>
+<h2>The one check I'd run</h2>
+<p>It's the same division from my <a href="/blog/reserved-vs-on-demand-gpus.html">reserved-GPU essay</a>, applied to dollars instead of hours.</p>
+<div class="exbox"><span class="ex">Example</span><p>Illustrative numbers, not a quote. A startup's cloud usage would cost $1.25 million a year at list price. A 20% discount for a three-year, $3 million commitment brings that to $1 million a year. The promise looks easy to keep.</p>
+<p>In year two the team moves some work elsewhere and makes its models cheaper to run. Usage at list price falls to $750,000 a year.</p>
+<div class="tbl"><table><thead><tr><th>Case</th><th>Usage at list</th><th>They pay</th></tr></thead><tbody>
+<tr><td>Plan holds</td><td>$3.75M</td><td>$3.00M</td></tr>
+<tr><td>Usage falls, committed</td><td>$2.75M</td><td>$3.00M ($2.20M spent + $0.80M shortfall)</td></tr>
+<tr><td>Usage falls, no commitment</td><td>$2.75M</td><td>$2.75M</td></tr>
+</tbody></table></div>
+<p>The 20% discount became a $250,000 premium.</p></div>
+<p>The rule underneath: a commitment pays off only if your usage at full list price ends up above the amount you committed. With a 20% discount, your discounted spending has to reach at least 80% of the commitment just to break even.</p>
+<p>That gives a useful nuance. Missing the commitment by a little can still beat paying list. Missing it by more than the discount can't.</p>
+<h2>One detail that helps</h2>
+<p>Some spending you'd do anyway can count. Microsoft says eligible <a href="https://learn.microsoft.com/en-us/marketplace/macc-frequently-asked-questions" rel="noopener" target="_blank">Marketplace purchases count toward a MACC</a>, with 100% of the pretax amount applied, when the offer is Azure benefit-eligible and bought through the Azure portal. Purchases made before the MACC's effective date don't count. It's worth checking before buying the same software somewhere else.</p>
+<h2>Questions I'd ask before signing</h2>
+<ol>
+<li><strong>Am I promising dollars, or are GPUs held for me?</strong> If I need the machines, where is that written?</li>
+<li><strong>What counts toward the commitment?</strong> Which services, regions and marketplace purchases?</li>
+<li><strong>What happens to a shortfall at the end?</strong> Is it billed at once, or can it roll into a renewal?</li>
+<li><strong>What is my floor?</strong> The spending I'm confident about even in a bad year. I'd commit to that, not to the forecast. It's the same idea as in my <a href="/blog/take-or-pay-gpu-contracts.html">take-or-pay essay</a>.</li>
+</ol>
+<h2>Takeaway</h2>
+<p>A committed-spend deal sells you a price, not necessarily a GPU. Before signing, confirm whether capacity is actually held, then commit only to the spending you'd do even if plans change. If your usage at list price could fall below the commitment, the discount can turn into a premium.</p>
+<h2>Quick answers</h2>
+<dl class="faq"><dt>What is a committed-spend agreement with a cloud provider?</dt><dd>It is a contract where you promise a cloud a minimum amount of spending, either per hour or in total over a term of usually one to three years, in return for lower prices. If you spend less than you promised, you can still owe the difference.</dd><dt>Does a cloud spend commitment guarantee GPU capacity?</dt><dd>Not by itself. AWS says Savings Plans do not provide capacity reservations, so capacity is reserved separately. Google requires GPU commitments to have reservations attached. Check whether your own contract holds the machines for you.</dd><dt>What happens if you don't meet a cloud spend commitment?</dt><dd>You generally still pay. Google bills resource-based commitments monthly whether or not you use them, AWS Savings Plans can't be cancelled during the term, and Microsoft's billing API includes an operation to charge a MACC shortfall.</dd><dt>How do I know if a commitment discount is worth it?</dt><dd>It pays off only if your usage at full list price would have been more than the amount you committed. With a 20% discount, your discounted spending must reach at least 80% of the commitment just to break even.</dd></dl>
+<p><em>This is education from public sources, not legal, purchasing or financial advice. Every cloud contract is different, so read your own terms. Example numbers are illustrative.</em></p>
+  </div>
+  <nav class="next" aria-label="More writing">
+    <p class="kicker">Read next</p>
+    <ol class="essays"><li><a href="/blog/reserved-vs-on-demand-gpus.html"><span class="t">Reserved or on-demand GPUs: the one number to check first</span><span class="m">Essay · December 9, 2026</span></a></li><li><a href="/blog/take-or-pay-gpu-contracts.html"><span class="t">Take-or-pay: what you really promise when you reserve GPUs</span><span class="m">Essay · December 11, 2026</span></a></li></ol>
+    <a class="link" href="/blog/">All writing →</a>
+  </nav>
+</article>
+</main>
+<footer class="post-foot">
+  <div class="foot__row"><span>© 2026 Lakshmi Kavya Chunduri</span><span><a href="/feed.xml">RSS</a></span><span><a href="/">kavyachunduri.com</a></span></div>
+  <p class="foot__legal">Independent research and education. Not a trading venue, broker, or investment advice. Prices shown are examples, not market quotes.</p>
+</footer>
+<script data-goatcounter="https://kavyachunduri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
