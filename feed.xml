@@ -6,7 +6,14 @@
     <atom:link href="https://kavyachunduri.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Plain-language essays by Lakshmi Kavya Chunduri on the derivatives trade lifecycle and compute (GPU) markets. Independent research and education.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 08:50:00 -0500</lastBuildDate>
+    <item>
+      <title>Circular AI deals: when your supplier also pays for your purchase</title>
+      <link>https://kavyachunduri.com/blog/circular-ai-deals-vendor-financing.html</link>
+      <guid isPermaLink="true">https://kavyachunduri.com/blog/circular-ai-deals-vendor-financing.html</guid>
+      <pubDate>Fri, 01 Jan 2027 08:50:00 -0500</pubDate>
+      <description>Chipmakers and clouds sometimes fund the companies that buy from them. How vendor financing works, why it helps startups get compute, and how to tell funded demand from paying customers.</description>
+    </item>
     <item>
       <title>Cloud spend commitments: you're promising dollars, not GPUs</title>
       <link>https://kavyachunduri.com/blog/cloud-spend-commitments-explained.html</link>

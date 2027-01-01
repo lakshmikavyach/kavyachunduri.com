@@ -15,10 +15,11 @@
 - Reading a GPU rental contract: minimum term, late delivery and long-stop dates, uptime credits, termination rights, and prepayment refunds
 - Spot (preemptible, interruptible) GPUs: why they cost less, how much warning clouds give, live prices, and cost per finished hour
 - GPU prepayment risk: why a customer who prepays is usually an unsecured creditor, how to size the money at risk, and protections such as staged payments, escrow and letters of credit
+- Circular AI deals and vendor financing: how suppliers fund customers that buy their chips or compute, the benefits and risks, and what to check
 
 ## Pages
 - [Home](https://kavyachunduri.com/): overview, example trade lifecycle, example forward curve, writing, contact
-- [Writing](https://kavyachunduri.com/blog/): essays on the trade lifecycle, GPU-hour futures, hedging, swaps, GPU loans, depreciation, reserved capacity, take-or-pay contracts, options on compute, GPU rental contracts, spot GPUs and prepayment risk
+- [Writing](https://kavyachunduri.com/blog/): essays on the trade lifecycle, GPU-hour futures, hedging, swaps, GPU loans, depreciation, reserved capacity, take-or-pay contracts, options on compute, GPU rental contracts, spot GPUs, prepayment risk, cloud spend commitments and circular AI deals
 - [Why derivatives break after the trade](https://kavyachunduri.com/blog/why-derivatives-break-after-the-trade.html) (Dec 1, 2026)
 - [What a GPU-hour futures contract actually is](https://kavyachunduri.com/blog/what-a-gpu-hour-futures-contract-is.html) (Dec 1, 2026)
 - [Who should hedge compute, and how](https://kavyachunduri.com/blog/who-should-hedge-compute.html) (Dec 1, 2026)
@@ -32,6 +33,7 @@
 - [Spot GPUs: what you give up for the lower price](https://kavyachunduri.com/blog/spot-gpu-pricing-explained.html) (Dec 22, 2026)
 - [Prepaying for GPUs makes you the lender](https://kavyachunduri.com/blog/gpu-prepayment-risk.html) (Dec 25, 2026)
 - [Cloud spend commitments: you're promising dollars, not GPUs](https://kavyachunduri.com/blog/cloud-spend-commitments-explained.html) (Dec 29, 2026)
+- [Circular AI deals: when your supplier also pays for your purchase](https://kavyachunduri.com/blog/circular-ai-deals-vendor-financing.html) (Jan 1, 2027)
 - [RSS feed](https://kavyachunduri.com/feed.xml)
 
 ## Notes
