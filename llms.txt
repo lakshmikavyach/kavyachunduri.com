@@ -4,7 +4,7 @@
 
 ## Topics
 - Derivatives trade lifecycle: execution, clearing, variation margin, settlement
-- Compute futures: how GPU-hours are becoming something people can trade. A longer research paper on how GPU-hour futures markets are designed is coming soon.
+- Compute futures: how GPU-hours are becoming something people can trade. Research preprint: [From Rental Price to Cash Settlement: Market Structure and Trade Lifecycle of GPU-hour Futures](https://ssrn.com/abstract=7832985) (SSRN, Dec 30, 2026). Author record: [ORCID](https://orcid.org/0009-0007-5064-5981).
 - Why data centers, AI startups and lenders might hedge GPU-hour prices
 - Compute swaps: fixed-for-floating GPU-hour contracts, and what to check before signing one
 - GPU financing: how lenders size loans against GPU servers (advance rates, orderly vs forced liquidation value)
